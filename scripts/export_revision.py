@@ -32,9 +32,12 @@ def main():
  WorstCarbon=audit.iloc[1].worst_carbon_ratio,WorstWater=audit.iloc[1].worst_water_ratio,
  RobustCost=robust.cost,RobustPremium=100*(robust.cost/b.economic_cost-1),RobustCarbon=100*robust.expected_carbon_ratio,
  SeedMin=seed.cost_increase_pct.min(),SeedMax=seed.cost_increase_pct.max(),CarbonOnlyWater=cap[cap.alpha==.85].iloc[0].expected_water,BaselineWater=b.expected_water)
- (out/'results_numbers.tex').write_text('\n'.join('\\newcommand{\\'+k+'}{'+f'{v:.3f}'+'}' for k,v in vals.items())+'\n')
+ fmt=dict(CostPremium='.1f',ExcessMinimum='.3f',WorstCarbon='.2f',WorstWater='.2f',RobustCost='.1f',RobustPremium='.1f',
+ RobustCarbon='.1f',SeedMin='.1f',SeedMax='.1f',CarbonOnlyWater='.1f',BaselineWater='.1f')
+ (out/'results_numbers.tex').write_text('% Rounded for prose; exact values are in the generated tables and CSV files.\n'+
+  '\n'.join('\\newcommand{\\'+k+'}{'+format(v,fmt[k])+'}' for k,v in vals.items())+'\n')
  rows=[]
- for label,r,ct,wt in [('Cost-only / reporting',b,'No','No'),('Expected targets',h,'Yes','Yes'),('Prices $(0,5)$',price,'Yes','Yes')]:
+ for label,r,ct,wt in [('Cost-only',b,'No','No'),('Expected targets',h,'Yes','Yes'),('Prices $(0,5)$',price,'Yes','Yes')]:
   rows.append([label,f'{r.economic_cost:,.1f}',f'{r.expected_co2:.1f}',f'{r.expected_water:.1f}',ct,wt])
  rows += [['Frozen cost-only','Infeasible','--','--','--','--'],['Scenario-wise targets',f'{robust.cost:,.1f}',f'{robust.expected_carbon_ratio*.85*b.expected_co2:.1f}',f'{sum(json.loads((root/"solutions/audit_6.json").read_text())["period_water"].values()):.1f}','Yes','Yes']]
  table(out,'table_revision_regimes','Costs, impacts and target compliance.','tab:regimes',
@@ -50,7 +53,7 @@ def main():
  for label,case,fixed in labels_review:
   r=reference.loc[case];samples=review[review.case==case]
   rows.append([label,fixed,'Feasible' if r.status==2 else 'Infeasible',
-               f'{r.cost_increase_pct:.3f}'+r'\%' if r.status==2 else '--',
+               f'{r.cost_increase_pct:.2f}'+r'\%' if r.status==2 else '--',
                f'{int((samples.status==2).sum())}/{len(samples)}'])
  table(out,'table_revision_commitments','Feasibility after revising infrastructure decisions.','tab:commitment-review',
        ['Decisions reopened','Fixed','Reference case','Cost increase','Runs meeting targets'],rows,'llrrr')
@@ -59,21 +62,21 @@ def main():
  for label,case in [('Allocation only','allocation_only'),('Capacity and allocation','capacity_only'),('Links and allocation','links_only')]:
   r=diagnostic.loc[case]
   rows.append([label]+[f'{100*r[k]:.2f}' for k in ['carbon_excess','winter_water_excess','spring_water_excess','summer_water_excess','autumn_water_excess']])
- table(out,'table_revision_diagnostics','Target excess in minimum-excess allocations.','tab:handoff-diagnostics',
+ table(out,'table_revision_diagnostics','Target excess at the diagnostic minimum.','tab:handoff-diagnostics',
        ['Decisions reopened',r'\makecell{Carbon\\(\%)}',r'\makecell{Winter water\\(\%)}',r'\makecell{Spring water\\(\%)}',r'\makecell{Summer water\\(\%)}',r'\makecell{Autumn water\\(\%)}'],rows,'lrrrrr')
  labels={'location_time':'Seasonal, unadjusted','location_annual':'Annual, unadjusted','market_time':'Seasonal, adjusted','market_annual':'Annual, adjusted'}
  rows=[]
  for _,r in acc[acc.accounting_experiment=='cap_85'].iterrows():
   rows.append([labels[r.accounting_mode],f'{r.economic_cost:,.1f}',f'{r.expected_co2:.2f}',f'{r.common_boundary_carbon:.2f}',str(int(r.active_links))])
- table(out,'table_revision_accounting','Accounting sensitivity at the same numerical carbon cap (212.12).','tab:accounting',
- ['Factor convention','Cost','Own boundary','Common boundary','Links'],rows,'lrrrr')
+ table(out,'table_revision_accounting','Accounting sensitivity at a fixed carbon cap.','tab:accounting',
+ ['Factor convention','Cost','Own boundary','Common boundary','Active links'],rows,'lrrrr')
  rows=[]
  for _,r in cap.sort_values('alpha',ascending=False).iterrows():
   d=duals[(duals.constraint=='carbon_cap')&(duals.alpha==r.alpha)].iloc[0]
   iac=duals[duals.to_alpha==r.alpha]
-  rows.append([f'{100*r.alpha:.0f}\\%',f'{r.economic_cost:.1f}',f'{r.expected_co2:.2f}',
+  rows.append([f'{100*r.alpha:.0f}\\%',f'{r.economic_cost:,.1f}',f'{r.expected_co2:.2f}',
     '--' if iac.empty else f'{iac.iloc[0].interval_abatement_cost:.3f}',f'{max(0,d.shadow_price):.3f}'])
- table(out,'table_revision_duals','Interval abatement costs and conditional recourse shadow prices.','tab:duals',
+ table(out,'table_revision_duals','Abatement costs and conditional duals.','tab:duals',
  ['Cap','Cost','Carbon','Interval ratio','LP tightening value'],rows,'rrrrr')
  def save(fig,name):
   fig.savefig(out/(name+'.pdf'),bbox_inches='tight',pad_inches=.04)
@@ -154,9 +157,9 @@ def export_case_study_figures(root, out, baseline, cap, save):
  y=np.arange(len(risk))
  axes[0].barh(y,risk.cost_premium_pct,height=.32,color='0.45')
  for yy,v in zip(y,risk.cost_premium_pct):
-  axes[0].text(v+.65,yy,f'{v:.2f}',va='center',fontsize=9)
+  if v>.05:axes[0].text(v+.65,yy,f'{v:.1f}',va='center',fontsize=9)
  axes[0].set_xlim(0,35);axes[0].set_xticks([0,15,30])
- axes[0].set_title('(a) Cost increase',loc='left');axes[0].set_xlabel(r'\% of baseline cost')
+ axes[0].set_title('(a) Cost increase',loc='left');axes[0].set_xlabel(r'Increase vs.\ cost-only (\%)')
  axes[0].set_yticks(y,risk.plan);axes[0].invert_yaxis()
  for ax,metric,title in zip(axes[1:],['carbon','water'],['(b) Carbon','(c) Seasonal water']):
   expected=risk['expected_'+metric+'_ratio'];worst=risk['worst_'+metric+'_ratio']
@@ -168,7 +171,9 @@ def export_case_study_figures(root, out, baseline, cap, save):
   ax.set_title(title,loc='left')
  for ax in axes:
   ax.set_ylim(3.5,-.75);ax.grid(axis='x');ax.set_axisbelow(True);ax.tick_params(axis='y',length=0)
- axes[2].legend(frameon=False,loc='lower right',bbox_to_anchor=(1,1.12),borderaxespad=0)
+ handles,labels=axes[1].get_legend_handles_labels()
+ handles.append(matplotlib.lines.Line2D([],[],color='black',ls='--',lw=.8));labels.append('Target')
+ fig.legend(handles,labels,frameon=False,loc='outside upper center',ncol=3)
  save(fig,'fig_revision_risk')
 
  c=cap.sort_values('alpha',ascending=False).copy()
@@ -185,10 +190,10 @@ def export_case_study_figures(root, out, baseline, cap, save):
  fig,axes=plt.subplots(1,2,figsize=(6.3,2.85),layout='constrained')
  for ax,col,title,ylabel in zip(axes,['cost_increase_pct','water_change_pct'],
      ['(a) Economic cost','(b) Expected water use'],
-     [r'Cost increase (\% of baseline)',r'Water change (\% of baseline)']):
-  ax.plot(c.carbon_reduction_pct,c[col],color=BLUE,marker='o',ms=4,label='Carbon only')
+     [r'Cost increase vs.\ cost-only (\%)',r'Water change vs.\ cost-only (\%)']):
+  ax.plot(c.carbon_reduction_pct,c[col],color=BLUE,marker='o',ms=4,ls=':',label='Carbon cap only')
   ax.scatter(joint_row['carbon_reduction_pct'],joint_row[col],color=ORANGE,marker='s',s=32,
-             zorder=4,label='Carbon + water')
+             zorder=4,label='Carbon and water targets')
   ax.set_ylabel(ylabel);ax.set_title(title,loc='left');ax.grid();ax.set_axisbelow(True)
   ax.set_xlabel(r'Achieved carbon reduction (\%)');ax.set_xlim(-1,27);ax.set_xticks([0,5,10,15,20,25])
  axes[0].set_ylim(-.15,3.65);axes[0].legend(frameon=False,loc='upper left')

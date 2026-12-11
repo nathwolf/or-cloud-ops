@@ -1,0 +1,168 @@
+{
+  "verified_at_utc": "2026-12-11T10:09:19.918082+00:00",
+  "experiment": "process_comparison",
+  "passed": true,
+  "rows": 600,
+  "cases": 120,
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 0,
+  "verification_script_sha256": "f46aee66d553fe5f469d6380e2f05c4cee894ef44cbd7cfe4953f55fee323dfd",
+  "local_gurobi": "12.0.3",
+  "remote_gurobi": "13.0.2",
+  "source_hashes_equal": true,
+  "environments": {
+    "local": {
+      "python": "3.12.16",
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "gurobi": "12.0.3",
+      "pandas": "2.2.3",
+      "license": "academic-wls",
+      "license_initialization_verified": true,
+      "started_at_utc": "2026-12-11T10:02:01.828511+00:00",
+      "success": true,
+      "process_solver_tolerance": null,
+      "process_integrality_tolerance": 1e-09,
+      "source_sha256": {
+        "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69",
+        "scripts/process_comparison.py": "67e7f485a8eb4f64c1180d8e7708d5a9f41cfc3308cc5e3aa8822c53afedf32c",
+        "scripts/run_december_verification.py": "dda11b3d00ad5256a98f3e68679aa1dc1627db6d0549cb9c467a58c29446f8a7",
+        "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+        "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+        "src/analysis_hierarchical.py": "32803e457526fa8818675209161797d4eee571aef944d0ec7b5d9f05d9f1a5af",
+        "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+        "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+        "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+        "src/models/hierarchical.py": "b6c64afeab6d079d6c044b4959c7fd1355c0b9da4b48279b0ad2e178c9e66d44",
+        "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+        "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+        "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+        "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35"
+      },
+      "exit_codes": {
+        "process_comparison": 0,
+        "experiment_controls": 0
+      },
+      "finished_at_utc": "2026-12-11T10:08:21.401240+00:00"
+    },
+    "ovh": {
+      "python": "3.13.12",
+      "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.41",
+      "gurobi": "13.0.2",
+      "pandas": "3.0.3",
+      "license": "academic-wls",
+      "license_initialization_verified": true,
+      "started_at_utc": "2026-12-11T10:02:01.309612+00:00",
+      "success": true,
+      "process_solver_tolerance": null,
+      "process_integrality_tolerance": 1e-09,
+      "source_sha256": {
+        "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69",
+        "scripts/process_comparison.py": "67e7f485a8eb4f64c1180d8e7708d5a9f41cfc3308cc5e3aa8822c53afedf32c",
+        "scripts/run_december_verification.py": "dda11b3d00ad5256a98f3e68679aa1dc1627db6d0549cb9c467a58c29446f8a7",
+        "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+        "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+        "src/analysis_hierarchical.py": "32803e457526fa8818675209161797d4eee571aef944d0ec7b5d9f05d9f1a5af",
+        "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+        "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+        "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+        "src/models/hierarchical.py": "b6c64afeab6d079d6c044b4959c7fd1355c0b9da4b48279b0ad2e178c9e66d44",
+        "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+        "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+        "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+        "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35"
+      },
+      "exit_codes": {
+        "process_comparison": 0,
+        "experiment_controls": 0
+      },
+      "finished_at_utc": "2026-12-11T10:09:01.793771+00:00"
+    }
+  },
+  "solver_environments": {
+    "local": {
+      "gurobi": "12.0.3",
+      "python": "3.12.16",
+      "solves": "one thread, MIPGap 0",
+      "tolerance": 1e-05,
+      "solver_parameters": {
+        "Threads": 1,
+        "MIPGap": 0.0,
+        "IntFeasTol": 1e-09
+      }
+    },
+    "ovh": {
+      "gurobi": "13.0.2",
+      "python": "3.13.12",
+      "solves": "one thread, MIPGap 0",
+      "tolerance": 1e-05,
+      "solver_parameters": {
+        "Threads": 1,
+        "MIPGap": 0.0,
+        "IntFeasTol": 1e-09
+      }
+    }
+  },
+  "csv_sha256": {
+    "archive": "ec0c0e0bd73879d8615af7277132cbeef02cfa13e4e1ded1975c8c183d4e400b",
+    "local": "9e97ba1cb227ef3018e5f0701f5a59b50b1f9dfe59bddab336ffb9535c6a22ee",
+    "ovh": "55b71948cdee6040aef0b8ae00ad88b7dd4126a40813cca6f5cb81e8b1bc8009"
+  },
+  "comparisons": {
+    "archive_vs_local": {
+      "rows": 600,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 6.994405055138486e-15,
+        "cost_vs_joint_pct": 6.659117701701689e-10,
+        "cost_vs_p0_pct": 6.900933158249245e-10,
+        "links_changed": 0,
+        "min_excess": 9.300893388797249e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": []
+    },
+    "archive_vs_ovh": {
+      "rows": 600,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 7.827072323607354e-15,
+        "cost_vs_joint_pct": 6.659117701701689e-10,
+        "cost_vs_p0_pct": 6.901146321069973e-10,
+        "links_changed": 0,
+        "min_excess": 6.894484982922222e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": []
+    },
+    "local_vs_ovh": {
+      "rows": 600,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 5.3013149425851225e-15,
+        "cost_vs_joint_pct": 2.8421709430404007e-12,
+        "cost_vs_p0_pct": 2.8421709430404007e-12,
+        "links_changed": 0,
+        "min_excess": 2.5701663020072374e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": []
+    }
+  },
+  "notes": "Process statuses are restricted to OPTIMAL/INFEASIBLE by the runner; the CSV records feasibility. Its cost fields are percentage ratios. Controls record solver statuses and absolute economic costs. All recorded fields are compared; runtimes are excluded.",
+  "tables_and_manuscript_summary_numbers_unchanged": true
+}

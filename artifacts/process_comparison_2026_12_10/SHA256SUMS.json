@@ -1,0 +1,20 @@
+{
+  "cross_platform_verification.json": "c9e808c6e0038b18a4343b1e155c80589cd6be9864afe5df26ec25ad6fc7e869",
+  "environment.json": "a42e5cb0fa43163e465def7a5046adfe28eba5e78282fe8be0cc9fbd3dbda614",
+  "process_comparison.csv": "ec0c0e0bd73879d8615af7277132cbeef02cfa13e4e1ded1975c8c183d4e400b",
+  "process_comparison_numbers.txt": "fefcebf787f2a37a12901215eabb51e6186a84aff45f50947ab852cd2b3e12b8",
+  "table_process_comparison.tex": "c7c3861a664916350103b8985871e93c92384f8982177d2f3fe8a0413cbc5a90",
+  "verification/README.md": "12553b52f1be896c097cb2628ce7966b32a93b9bf6ff3cfe2000a8774ff9cf34",
+  "verification/all_tolerances_tight/cross_platform_verification.json": "5ac8019c94921124f726fbb811fbb5b4f5a7bf8bfd91cc063aa9f540d77dc473",
+  "verification/all_tolerances_tight/local.csv": "e58eb66843c2122dfe2401d859e22cdbb5bf319214be8104e9d31cb030bc5477",
+  "verification/all_tolerances_tight/ovh.csv": "fe90538cf2aa259544fbd32f68e5cf7140463d679d5564f7dda085d3bb418f8e",
+  "verification/default_tolerances/cross_platform_verification.json": "663979933340251194685f3eb54217bb39cce6797e9250cf75c592a035c88584",
+  "verification/default_tolerances/local.csv": "39353298a438a94d126710bf459c0a4f3910b8ea815b06eb9e485b9fcffadb49",
+  "verification/default_tolerances/ovh.csv": "4a9d936d2c89eb286771b0d171a4170465930d3d84d54607322457f1022b099a",
+  "verification/local/environment.json": "48d6944b879b342de895d5def6af06188c80824553c6848b4bf727274bf3f585",
+  "verification/local/process_comparison.csv": "9e97ba1cb227ef3018e5f0701f5a59b50b1f9dfe59bddab336ffb9535c6a22ee",
+  "verification/numerical_probes/gen_08_numerical_probe.json": "ec1087253589b5f5f93fcfafad4b9e82446fb0633523933de40d9026d2ad9d6a",
+  "verification/numerical_probes/integrality_only_probe.json": "ef874d061ae7f384adf15b83520e1b3d040772fb5d933f692e34b5e4c8032118",
+  "verification/ovh/environment.json": "4f910bfe0517e426179221133533ef0c8328adfa35fbcfafdaa563d37f7d948d",
+  "verification/ovh/process_comparison.csv": "55b71948cdee6040aef0b8ae00ad88b7dd4126a40813cca6f5cb81e8b1bc8009"
+}

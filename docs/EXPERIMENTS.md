@@ -153,3 +153,42 @@ The main text introduces each comparison alongside its results. The archive also
 The price grid uses all 49 pairs from `{0, 2, 5, 10, 20, 40, 80}` in planning-cost units per respective impact unit. The representative pair minimizes absolute relative carbon deviation plus mean absolute relative seasonal-water deviation from the targets; compliance is checked separately. Finite sampling does not establish equivalence over the continuous price space.
 
 Primary solves request zero relative MIP gap and one solver thread. Independent checks reconstruct demand satisfaction, site/link feasibility, capacity use, costs and impacts from saved decisions. Source hashes, software versions, solver bounds and times accompany the reference archives. These small instances do not test computational scalability.
+
+## Additions for the December 2026 revision
+
+**Target controls** (Table 7 of the article). `scripts/check_experiment_controls.py` solves the reference instance (seed 11) for carbon-only, water-only and joint targets under each revision scope. The 40 archived controls are in `artifacts/experiment_controls_2026_12_10/experiment_controls.csv`; new runs default to `results/experiment_controls_check/`. Use `--reference-dir` to select a seed folder and `--output-dir` to select a new destination. Status 2 is optimal and 3 infeasible; every feasible solution is checked for residuals, fixed commitments and targets.
+
+**Process comparison** (Table 8, Section 4.4). `scripts/process_comparison.py` compares sequential approval of the least-cost plan, two redundancy rules, the contract protocol and integrated planning on the ten archived European variants and 30 generated networks, for carbon, water and joint targets (120 cases):
+
+```sh
+python scripts/process_comparison.py . artifacts/commitment_review_2026_09_21 results/process_comparison_check --integrality-tolerance 1e-9
+python scripts/make_process_table.py results/process_comparison_check/process_comparison.csv results/process_comparison_check
+```
+
+The archived run used Gurobi 14.0.0 (restricted licence; the instances are below its size limits), one thread and zero MIP gap; `environment.json` records this. It reproduces the archived seed-11 results.
+
+**Revision-scope table**: `scripts/make_scope_table.py` formats Table 7 from the controls CSV and checks it against `commitment_review.csv` and `handoff_diagnostics_2026_09_21/diagnostics.csv`:
+
+```sh
+python scripts/make_scope_table.py artifacts/experiment_controls_2026_12_10/experiment_controls.csv artifacts/commitment_review_2026_09_21/commitment_review.csv artifacts/handoff_diagnostics_2026_09_21/diagnostics.csv latex/fig/table_revision_scope.tex
+```
+
+`scripts/export_revision.py` now writes rounded prose macros, short captions and the revised figures; plotted values are unchanged.
+
+### Repeating the cross-platform verification
+
+On 11 December 2026, full academic-WLS runs with Gurobi 12.0.3 on macOS and 13.0.2 on OVH passed all three comparisons against each other and the archive. All 600 process rows and 40 controls agree at the required absolute tolerance of `1e-8`; statuses, feasibility, scopes and discrete decisions match exactly. Maximum process cost-entry difference is `6.902e-10` percentage points, and maximum control economic-cost difference is `5.457e-12` planning units. Regenerated tables and quoted manuscript summary numbers are unchanged. Each December artifact folder contains the final `cross_platform_verification.json`, raw rerun CSVs and refreshed checksums.
+
+Run the same source and input files on macOS and Linux, using a valid Gurobi licence on each machine. Keep new outputs under `results/`. The runner refuses a nonempty output folder, creates both experiment outputs and records the environment and source hashes:
+
+```sh
+python scripts/run_december_verification.py --output-dir results/verification/local --license-kind academic-wls
+```
+
+Use the corresponding `ovh/` folder for the Linux outputs. Each platform's `run_metadata.json` records Python, platform, Gurobi, licence type (never credentials), source SHA-256 hashes, UTC start/end times and successful completion. `scripts/verify_december_experiments.py results/verification` requires both metadata files and compares all three pairs: archive/local, archive/OVH and local/OVH. It checks all 600 process rows (120 cases, five processes) and all 40 controls, rejects missing or duplicate cases, requires identical statuses/feasibility and categorical decisions, and uses an absolute numerical tolerance of `1e-8` with no relative tolerance. Discrete counts must match exactly. Process cost columns are percentage ratios; controls also record absolute economic cost.
+
+The runner sets the process comparison's integer feasibility tolerance to `1e-9`, while preserving the original continuous-solver tolerances, one thread and zero relative MIP gap. This addresses a numerical difference observed with Gurobi 13.0.2 on generated network 8 under the carbon target: default tolerances admitted an integer residual of `1.6175e-6`, shifting five derived cost entries by up to `1.0164e-7` percentage points. Tightening only integrality gives zero integer residual and recovers the archived objective. The independent physical-residual acceptance threshold remains `1e-5`, as in the original experiment; the cross-platform numerical comparison threshold remains `1e-8`.
+
+A separate sensitivity run tightened feasibility, integrality and optimality tolerances to `1e-9` and set both MIP gaps to zero (`--solver-tolerance 1e-9`). Local and OVH process costs then agreed within `3.6e-13` percentage points, but removing a small continuous link residual in generated network 7 shifted six cost entries by up to `1.73e-8` percentage points relative to the archive. This is retained as a sensitivity check, not substituted for the original experiment's continuous-tolerance specification. None of the rounded tables or manuscript summary numbers changes. Initial outputs, both probes and the sensitivity comparison remain available under the process archive's `verification/` directory. The original process command without either tolerance option retains Gurobi's default feasibility/integrality/optimality tolerances.
+
+The verification script writes reports into the run directory and exits unsuccessfully on any mismatch. After a successful review, retain the reports as `cross_platform_verification.json` in the respective artifact folders, include the two rerun CSVs under `verification/local/` and `verification/ovh/`, and refresh each folder's `SHA256SUMS.json`. `scripts/check_release.py` checks the integrity of all five artifact folders.

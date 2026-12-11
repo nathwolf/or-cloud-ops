@@ -1,0 +1,8 @@
+{
+  "cross_platform_verification.json": "0188935efc9e296610ea0ca0f3724a30b65418d90337126e66c26dd3b7b5e44b",
+  "experiment_controls.csv": "2327dd021a3bf22d1677dcf45d84bd3df7faeb5e4fc5acee9bfc724608c2a5b1",
+  "verification/local/environment.json": "b440f562ae0aa2ded29717377d411e48d306df1d13da64a853632599ad452041",
+  "verification/local/experiment_controls.csv": "2327dd021a3bf22d1677dcf45d84bd3df7faeb5e4fc5acee9bfc724608c2a5b1",
+  "verification/ovh/environment.json": "092bff962fb18a52197b9cd07856a3f16c709ea7554b418ce936931d1f7d49fb",
+  "verification/ovh/experiment_controls.csv": "8fe8ccedb16320f2aafedd97eae5a2c76908a8fe93ede7731643dd4b84eb7115"
+}
