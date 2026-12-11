@@ -1,0 +1,6 @@
+{
+ "gurobi": "14.0.0",
+ "python": "3.13.18",
+ "solves": "one thread, MIPGap 0",
+ "tolerance": 1e-05
+}

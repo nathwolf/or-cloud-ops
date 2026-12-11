@@ -1,0 +1,41 @@
+targets,case,status,cost,cost_increase_pct
+No environmental limits,allocation,2,4567.285221652146,0.0
+No environmental limits,capacity,2,4567.285221652148,4.440892098500626e-14
+No environmental limits,links,2,4567.285221652146,0.0
+No environmental limits,capacity+links,2,4567.285221652145,-2.220446049250313e-14
+No environmental limits,all,2,4567.285221652146,0.0
+Carbon only: 15%,allocation,3,,
+Carbon only: 15%,capacity,3,,
+Carbon only: 15%,links,2,4685.611250582025,2.5907300111000398
+Carbon only: 15%,capacity+links,2,4605.075345010913,0.8274088769323118
+Carbon only: 15%,all,2,4605.075345010911,0.8274088769322674
+Water only: 10%,allocation,3,,
+Water only: 10%,capacity,3,,
+Water only: 10%,links,3,,
+Water only: 10%,capacity+links,2,4691.9372139089055,2.7292359948492217
+Water only: 10%,all,2,4691.937213908907,2.729235994849266
+"Carbon 15%, water 10%",allocation,3,,
+"Carbon 15%, water 10%",capacity,3,,
+"Carbon 15%, water 10%",links,3,,
+"Carbon 15%, water 10%",capacity+links,2,4691.937213908907,2.729235994849266
+"Carbon 15%, water 10%",all,2,4691.937213908907,2.729235994849266
+Both: 5%,allocation,3,,
+Both: 5%,capacity,3,,
+Both: 5%,links,3,,
+Both: 5%,capacity+links,2,4589.30880113983,0.4822028495894415
+Both: 5%,all,2,4589.30880113983,0.4822028495894415
+Both: 10%,allocation,3,,
+Both: 10%,capacity,3,,
+Both: 10%,links,3,,
+Both: 10%,capacity+links,2,4691.937213908907,2.729235994849266
+Both: 10%,all,2,4691.937213908907,2.729235994849266
+Both: 15%,allocation,3,,
+Both: 15%,capacity,3,,
+Both: 15%,links,3,,
+Both: 15%,capacity+links,2,4855.794360520263,6.316862750335361
+Both: 15%,all,2,4855.794360520262,6.316862750335361
+Both: 20%,allocation,3,,
+Both: 20%,capacity,3,,
+Both: 20%,links,3,,
+Both: 20%,capacity+links,2,5074.1161656444665,11.096984738101856
+Both: 20%,all,2,5074.1161656444665,11.096984738101856

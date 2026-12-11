@@ -1,0 +1,8 @@
+{
+  "gurobi": "13.0.2",
+  "python": "3.13.12",
+  "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.41",
+  "solves": "one thread, MIPGap 0",
+  "reference_dir": "/home/ubuntu/ejdp-verification-2026-12-11-integrality/artifacts/commitment_review_2026_09_21/seed_11",
+  "tolerance": 1e-05
+}

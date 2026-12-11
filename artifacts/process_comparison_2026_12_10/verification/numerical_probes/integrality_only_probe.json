@@ -1,0 +1,74 @@
+{
+  "default": {
+    "7": {
+      "cost": 6798.371300626055,
+      "cost_vs_p0_pct": 10.116168801989023,
+      "residuals": {
+        "status": 2,
+        "has_solution": true,
+        "demand_error": 4.263256414560601e-14,
+        "capacity_excess": 4.263256414560601e-14,
+        "link_excess": 6.92252029921292e-06,
+        "strategic_excess": 0,
+        "integer_error": 0.0,
+        "carbon_error": 0.0,
+        "water_error": 0.0
+      },
+      "parameters": {}
+    },
+    "8": {
+      "cost": 6234.986932155765,
+      "cost_vs_p0_pct": 1.3839620725048407,
+      "residuals": {
+        "status": 2,
+        "has_solution": true,
+        "demand_error": 1.6342482922482304e-13,
+        "capacity_excess": 0,
+        "link_excess": 9.432951923911415e-15,
+        "strategic_excess": 0,
+        "integer_error": 1.6175317509655495e-06,
+        "carbon_error": 0.0,
+        "water_error": 0.0
+      },
+      "parameters": {}
+    }
+  },
+  "integrality_only": {
+    "7": {
+      "cost": 6798.371300626055,
+      "cost_vs_p0_pct": 10.116168801989023,
+      "residuals": {
+        "status": 2,
+        "has_solution": true,
+        "demand_error": 7.105427357601002e-14,
+        "capacity_excess": 7.105427357601002e-14,
+        "link_excess": 6.922520316976488e-06,
+        "strategic_excess": 0,
+        "integer_error": 0.0,
+        "carbon_error": 0.0,
+        "water_error": 0.0
+      },
+      "parameters": {
+        "IntFeasTol": 1e-09
+      }
+    },
+    "8": {
+      "cost": 6234.986938056884,
+      "cost_vs_p0_pct": 1.383962168459929,
+      "residuals": {
+        "status": 2,
+        "has_solution": true,
+        "demand_error": 0.0,
+        "capacity_excess": 9.947598300641403e-14,
+        "link_excess": 0,
+        "strategic_excess": 0,
+        "integer_error": 0.0,
+        "carbon_error": 0.0,
+        "water_error": 0.0
+      },
+      "parameters": {
+        "IntFeasTol": 1e-09
+      }
+    }
+  }
+}

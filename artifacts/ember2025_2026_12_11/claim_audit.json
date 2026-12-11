@@ -1,0 +1,384 @@
+{
+  "carbon_cap": 212.45448617282113,
+  "water_change_carbon_min_pct": -3.3269599033057817,
+  "water_change_carbon_max_pct": 0.6637535878962764,
+  "joint_water_change_pct": -10.740436168720613,
+  "annual_carbon_excess_pct": 0.4651167563484604,
+  "robust_headroom_pct": 3.8690260742652693,
+  "price_premium_pct": 2.881995296353601,
+  "joint_premium_pct": 2.729235994849266,
+  "capacity_by_site": {
+    "C1": {
+      "baseline": 108.0,
+      "joint": 108.0
+    },
+    "C2": {
+      "baseline": 108.62815009434213,
+      "joint": 114.017019123702
+    },
+    "C3": {
+      "baseline": 102.3611294940511,
+      "joint": 59.24932410027678
+    },
+    "C4": {
+      "baseline": 17.600739564720172,
+      "joint": 17.600739564720172
+    },
+    "S1": {
+      "baseline": 21.103505038174575,
+      "joint": 60.29572868049891
+    },
+    "S2": {
+      "baseline": 0.0,
+      "joint": 0.0
+    },
+    "S3": {
+      "baseline": 28.992997891729257,
+      "joint": 27.52371061381953
+    },
+    "S4": {
+      "baseline": 0.0,
+      "joint": 0.0
+    }
+  },
+  "added_links": 4,
+  "removed_links": 3,
+  "non_single_baseline_links_by_seed": {
+    "11": {
+      "('R5', 'train')": 2
+    },
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {
+      "('R5', 'train')": 2
+    },
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {
+      "('R5', 'train')": 2
+    }
+  },
+  "region_info": {
+    "R1": {
+      "city": "Paris",
+      "lat": 48.8566,
+      "lon": 2.3522
+    },
+    "R2": {
+      "city": "Frankfurt",
+      "lat": 50.1109,
+      "lon": 8.6821
+    },
+    "R3": {
+      "city": "Amsterdam",
+      "lat": 52.3676,
+      "lon": 4.9041
+    },
+    "R4": {
+      "city": "Dublin",
+      "lat": 53.3498,
+      "lon": -6.2603
+    },
+    "R5": {
+      "city": "Madrid",
+      "lat": 40.4168,
+      "lon": -3.7038
+    },
+    "R6": {
+      "city": "Stockholm",
+      "lat": 59.3293,
+      "lon": 18.0686
+    }
+  },
+  "generated_network_max_changes": {
+    "cost_vs_joint_pct": 6.659117701701689e-10,
+    "min_excess": 2.7006175074006933e-14
+  },
+  "process_counts_unchanged": true,
+  "redundancy_h10_premium_max_pct": 18.889782312853495,
+  "scope_costs": [
+    {
+      "targets": "No environmental limits",
+      "case": "allocation",
+      "status": 2,
+      "cost": 4567.2852216521,
+      "cost_increase_pct": 0.0
+    },
+    {
+      "targets": "No environmental limits",
+      "case": "capacity",
+      "status": 2,
+      "cost": 4567.2852216521,
+      "cost_increase_pct": 0.0
+    },
+    {
+      "targets": "No environmental limits",
+      "case": "links",
+      "status": 2,
+      "cost": 4567.2852216521,
+      "cost_increase_pct": 0.0
+    },
+    {
+      "targets": "No environmental limits",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4567.2852216521,
+      "cost_increase_pct": -0.0
+    },
+    {
+      "targets": "No environmental limits",
+      "case": "all",
+      "status": 2,
+      "cost": 4567.2852216521,
+      "cost_increase_pct": 0.0
+    },
+    {
+      "targets": "Carbon only: 15%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Carbon only: 15%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Carbon only: 15%",
+      "case": "links",
+      "status": 2,
+      "cost": 4685.611250582,
+      "cost_increase_pct": 2.5907300111
+    },
+    {
+      "targets": "Carbon only: 15%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4605.0753450109,
+      "cost_increase_pct": 0.8274088769
+    },
+    {
+      "targets": "Carbon only: 15%",
+      "case": "all",
+      "status": 2,
+      "cost": 4605.0753450109,
+      "cost_increase_pct": 0.8274088769
+    },
+    {
+      "targets": "Water only: 10%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Water only: 10%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Water only: 10%",
+      "case": "links",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Water only: 10%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4691.9372139089,
+      "cost_increase_pct": 2.7292359948
+    },
+    {
+      "targets": "Water only: 10%",
+      "case": "all",
+      "status": 2,
+      "cost": 4691.9372139089,
+      "cost_increase_pct": 2.7292359948
+    },
+    {
+      "targets": "Carbon 15%, water 10%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Carbon 15%, water 10%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Carbon 15%, water 10%",
+      "case": "links",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Carbon 15%, water 10%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4691.9372139089,
+      "cost_increase_pct": 2.7292359948
+    },
+    {
+      "targets": "Carbon 15%, water 10%",
+      "case": "all",
+      "status": 2,
+      "cost": 4691.9372139089,
+      "cost_increase_pct": 2.7292359948
+    },
+    {
+      "targets": "Both: 5%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 5%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 5%",
+      "case": "links",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 5%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4589.3088011398,
+      "cost_increase_pct": 0.4822028496
+    },
+    {
+      "targets": "Both: 5%",
+      "case": "all",
+      "status": 2,
+      "cost": 4589.3088011398,
+      "cost_increase_pct": 0.4822028496
+    },
+    {
+      "targets": "Both: 10%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 10%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 10%",
+      "case": "links",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 10%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4691.9372139089,
+      "cost_increase_pct": 2.7292359948
+    },
+    {
+      "targets": "Both: 10%",
+      "case": "all",
+      "status": 2,
+      "cost": 4691.9372139089,
+      "cost_increase_pct": 2.7292359948
+    },
+    {
+      "targets": "Both: 15%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 15%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 15%",
+      "case": "links",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 15%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 4855.7943605203,
+      "cost_increase_pct": 6.3168627503
+    },
+    {
+      "targets": "Both: 15%",
+      "case": "all",
+      "status": 2,
+      "cost": 4855.7943605203,
+      "cost_increase_pct": 6.3168627503
+    },
+    {
+      "targets": "Both: 20%",
+      "case": "allocation",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 20%",
+      "case": "capacity",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 20%",
+      "case": "links",
+      "status": 3,
+      "cost": null,
+      "cost_increase_pct": null
+    },
+    {
+      "targets": "Both: 20%",
+      "case": "capacity+links",
+      "status": 2,
+      "cost": 5074.1161656445,
+      "cost_increase_pct": 11.0969847381
+    },
+    {
+      "targets": "Both: 20%",
+      "case": "all",
+      "status": 2,
+      "cost": 5074.1161656445,
+      "cost_increase_pct": 11.0969847381
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "started_at_utc": "2026-12-11T10:27:23.511687+00:00",
+  "success": true,
+  "python": "3.12.16",
+  "platform": "macOS-26.6.1-arm64-arm-64bit",
+  "gurobi": "12.0.3",
+  "carbon_data": "carbon_2025.csv",
+  "carbon_data_sha256": "fbd8ff69e75245641cbc3925d62b24f2e1b2cd02cd33cc65b8abde2bc346e854",
+  "source_sha256": {
+    "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69",
+    "scripts/process_comparison.py": "67e7f485a8eb4f64c1180d8e7708d5a9f41cfc3308cc5e3aa8822c53afedf32c",
+    "scripts/run_all.py": "8ddbe5b14ad0f72c1647184ea31e3526025fcdd8b64b476ed08e5f64f3794042",
+    "scripts/run_carbon_update.py": "c9f4a22ddef22c07a8df3758fbe79cf84283b1db6a75eb8f3bb00371c60d8098",
+    "scripts/run_commitment_review.py": "487e6a6a77b6a13e362f531d37ba9cefa1cc19c0cf87a28cef1b4253e71ef829",
+    "scripts/run_handoff_diagnostics.py": "7bf9b074a72532435c6d1c2d647e487d3cebf92fad2b6275fee4bc83696b1fb7",
+    "scripts/run_hierarchical_experiments.py": "476a7dab8cb4ee763314af3c56ebb762e1fe5f738fb6eed75ee3e9af83a4ddc4",
+    "scripts/run_revision_audit.py": "dc5c4bbde3b7e901fa052734c20ff289e1d26993448ef0501af95b2eaff756cc",
+    "scripts/verify_revision.py": "1f1903d7f3ab55e5cd87161b951ffcd6402ebb29ef88a3fdb1ca39a97df5e598",
+    "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+    "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+    "src/analysis_hierarchical.py": "76163f7fe90ff71ebd01465c2846586ef62313f33acdd9a17438cffacd77e45a",
+    "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+    "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+    "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+    "src/models/hierarchical.py": "b39557c39eac99059e1913773d104099a357dd6f7d269e3f4570daeaa5f0fd75",
+    "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+    "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+    "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+    "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35"
+  },
+  "exit_codes": {
+    "main": 0,
+    "experiment_controls": 0,
+    "process_comparison": 0
+  },
+  "finished_at_utc": "2026-12-11T10:33:58.847123+00:00"
+}

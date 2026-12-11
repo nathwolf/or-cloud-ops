@@ -1,0 +1,236 @@
+{
+  "verified_at_utc": "2026-12-11T09:51:38.988054+00:00",
+  "experiment": "process_comparison",
+  "passed": false,
+  "rows": 600,
+  "cases": 120,
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 0,
+  "local_gurobi": "12.0.3",
+  "remote_gurobi": "13.0.2",
+  "source_hashes_equal": true,
+  "environments": {
+    "local": {
+      "python": "3.12.16",
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "gurobi": "12.0.3",
+      "license": "academic WLS; initialization verified",
+      "started_at_utc": "2026-12-11T09:44:27Z",
+      "source_sha256": {
+        "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+        "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+        "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+        "src/analysis_hierarchical.py": "32803e457526fa8818675209161797d4eee571aef944d0ec7b5d9f05d9f1a5af",
+        "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+        "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+        "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35",
+        "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+        "src/models/hierarchical.py": "b6c64afeab6d079d6c044b4959c7fd1355c0b9da4b48279b0ad2e178c9e66d44",
+        "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+        "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+        "scripts/process_comparison.py": "2fcc721ffb33a89919feba83227ce209967b9abf5fe96c35a4441584463905fc",
+        "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69"
+      },
+      "finished_at_utc": "2026-12-11T09:50:48Z",
+      "success": true
+    },
+    "ovh": {
+      "python": "3.13.12",
+      "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.41",
+      "gurobi": "13.0.2",
+      "license": "academic WLS; initialization verified",
+      "started_at_utc": "2026-12-11T09:44:27Z",
+      "source_sha256": {
+        "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35",
+        "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+        "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+        "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+        "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+        "src/analysis_hierarchical.py": "32803e457526fa8818675209161797d4eee571aef944d0ec7b5d9f05d9f1a5af",
+        "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+        "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+        "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+        "src/models/hierarchical.py": "b6c64afeab6d079d6c044b4959c7fd1355c0b9da4b48279b0ad2e178c9e66d44",
+        "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+        "scripts/process_comparison.py": "2fcc721ffb33a89919feba83227ce209967b9abf5fe96c35a4441584463905fc",
+        "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69"
+      },
+      "finished_at_utc": "2026-12-11T09:51:26Z",
+      "success": true
+    }
+  },
+  "csv_sha256": {
+    "archive": "ec0c0e0bd73879d8615af7277132cbeef02cfa13e4e1ded1975c8c183d4e400b",
+    "local": "39353298a438a94d126710bf459c0a4f3910b8ea815b06eb9e485b9fcffadb49",
+    "ovh": "4a9d936d2c89eb286771b0d171a4170465930d3d84d54607322457f1022b099a"
+  },
+  "comparisons": {
+    "archive_vs_local": {
+      "rows": 600,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 6.994405055138486e-15,
+        "cost_vs_joint_pct": 6.659117701701689e-10,
+        "cost_vs_p0_pct": 6.900933158249245e-10,
+        "links_changed": 0,
+        "min_excess": 9.300893388797249e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": []
+    },
+    "archive_vs_ovh": {
+      "rows": 600,
+      "passed": false,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 7.438494264988549e-15,
+        "cost_vs_joint_pct": 1.0163443420196927e-07,
+        "cost_vs_p0_pct": 9.595508831949928e-08,
+        "links_changed": 0,
+        "min_excess": 6.894484982922222e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 5,
+      "mismatch_examples": [
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "contract"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "4.1069569604527345",
+          "right": "4.106957058985028"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "joint"
+          ],
+          "column": "cost_vs_p0_pct",
+          "left": "1.383962168459929",
+          "right": "1.3839620725048407"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "redundancy_h0"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "2.177625965704588",
+          "right": "2.1776260624108756"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "redundancy_h10"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "7.3845883323541806",
+          "right": "7.384588433988615"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "sequential"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "-1.3650701145022759",
+          "right": "-1.3650700211489952"
+        }
+      ]
+    },
+    "local_vs_ovh": {
+      "rows": 600,
+      "passed": false,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 5.3013149425851225e-15,
+        "cost_vs_joint_pct": 1.0163443420196927e-07,
+        "cost_vs_p0_pct": 9.595508831949928e-08,
+        "links_changed": 0,
+        "min_excess": 2.5701663020072374e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 5,
+      "mismatch_examples": [
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "contract"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "4.1069569604527345",
+          "right": "4.106957058985028"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "joint"
+          ],
+          "column": "cost_vs_p0_pct",
+          "left": "1.383962168459929",
+          "right": "1.3839620725048407"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "redundancy_h0"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "2.177625965704588",
+          "right": "2.1776260624108756"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "redundancy_h10"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "7.3845883323541806",
+          "right": "7.384588433988615"
+        },
+        {
+          "key": [
+            "generated",
+            "gen_08",
+            "carbon",
+            "sequential"
+          ],
+          "column": "cost_vs_joint_pct",
+          "left": "-1.3650701145022759",
+          "right": "-1.3650700211489952"
+        }
+      ]
+    }
+  },
+  "notes": "Process statuses are restricted to OPTIMAL/INFEASIBLE by the runner; the CSV records feasibility. Its cost fields are percentage ratios. Controls record solver statuses and absolute economic costs. All recorded fields are compared; runtimes are excluded."
+}

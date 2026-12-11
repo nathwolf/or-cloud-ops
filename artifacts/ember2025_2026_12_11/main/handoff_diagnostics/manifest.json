@@ -1,0 +1,16 @@
+{
+  "python": "3.13.12",
+  "gurobi": "13.0.2",
+  "threads": 1,
+  "mip_gap": 0,
+  "objective": "sum of positive carbon and four seasonal-water excesses divided by their own targets; equal weights",
+  "reference_sha256": {
+    "instance.json": "a88c70d1567839919bd4385a54f92288292b5d8a8bd22afa77cceda960ba17d2",
+    "solutions/baseline.json": "11cbf61485220c4bb6116b6272195055f674a6dddad907db92b5b34e7d014424"
+  },
+  "source_sha256": {
+    "scripts/run_handoff_diagnostics.py": "7bf9b074a72532435c6d1c2d647e487d3cebf92fad2b6275fee4bc83696b1fb7",
+    "src/models/hierarchical.py": "b39557c39eac99059e1913773d104099a357dd6f7d269e3f4570daeaa5f0fd75",
+    "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf"
+  }
+}

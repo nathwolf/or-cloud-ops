@@ -1,0 +1,27 @@
+{
+  "quick": false,
+  "seed": 11,
+  "legacy_synthetic": false,
+  "calibration_status": "public_carbon_with_synthetic_operations",
+  "actual_public_data_found": true,
+  "carbon_data": "/home/ubuntu/ejdp-ember2025-2026-12-11/data/public/carbon_2025.csv",
+  "outputs": [
+    "accounting_experiments.csv",
+    "allocation_by_site_workload.csv",
+    "binding_constraints.csv",
+    "cap_sweep.csv",
+    "compact_sensitivity.csv",
+    "data_construction.csv",
+    "eligibility_experiments.csv",
+    "instance_summary.csv",
+    "kpi_summary.csv",
+    "planning_regime_comparison.csv",
+    "shadow_prices.csv",
+    "site_selection.csv"
+  ],
+  "supplement_outputs": [
+    "supplement/price_cap_equivalence.csv",
+    "supplement/price_sweep.csv",
+    "supplement/water_experiments.csv"
+  ]
+}

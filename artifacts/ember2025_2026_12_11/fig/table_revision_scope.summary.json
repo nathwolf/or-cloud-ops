@@ -1,0 +1,17 @@
+{
+  "joint_feasible_counts": {
+    "allocation_only": 0,
+    "links_only": 0,
+    "capacity_only": 0,
+    "capacity_and_links": 10,
+    "all_decisions": 10
+  },
+  "diagnostic_minimum_sums": {
+    "allocation_only": 0.6209150326797385,
+    "capacity_only": 0.6209150326797382,
+    "links_only": 0.2778155418390578,
+    "capacity_and_links": 0.0,
+    "all_decisions": 0.0
+  },
+  "matches_2024_claims": false
+}

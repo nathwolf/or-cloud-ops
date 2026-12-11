@@ -1,0 +1,28 @@
+label,experiment,alpha,constraint,period,status,shadow_price,slack,interpretation,from_alpha,to_alpha,delta_cost,delta_co2,interval_abatement_cost
+Carbon cap 100%,carbon_cap_sweep,1.0,carbon_cap,,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Carbon cap 95%,carbon_cap_sweep,0.95,carbon_cap,,2.0,-0.0,2.0904501057941673,local conditional LP recourse shadow price,,,,,
+Carbon cap 90%,carbon_cap_sweep,0.9,carbon_cap,,2.0,1.7852003752472172,0.0,local conditional LP recourse shadow price,,,,,
+Carbon cap 85%,carbon_cap_sweep,0.85,carbon_cap,,2.0,1.5753908357752782,0.0,local conditional LP recourse shadow price,,,,,
+Carbon cap 80%,carbon_cap_sweep,0.8,carbon_cap,,2.0,0.7305443122722225,0.0,local conditional LP recourse shadow price,,,,,
+Carbon cap 75%,carbon_cap_sweep,0.75,carbon_cap,,2.0,1.5753908357752782,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 100%,water_cap_sweep,1.0,water_cap,winter,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 100%,water_cap_sweep,1.0,water_cap,spring,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 100%,water_cap_sweep,1.0,water_cap,summer,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 100%,water_cap_sweep,1.0,water_cap,autumn,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 95%,water_cap_sweep,0.95,water_cap,winter,2.0,-0.0,1.3433845038635108,local conditional LP recourse shadow price,,,,,
+Water cap 95%,water_cap_sweep,0.95,water_cap,spring,2.0,-0.0,1.0861702336500934,local conditional LP recourse shadow price,,,,,
+Water cap 95%,water_cap_sweep,0.95,water_cap,summer,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 95%,water_cap_sweep,0.95,water_cap,autumn,2.0,-0.0,1.96925649860359,local conditional LP recourse shadow price,,,,,
+Water cap 90%,water_cap_sweep,0.9,water_cap,winter,2.0,-0.0,1.21953086593235,local conditional LP recourse shadow price,,,,,
+Water cap 90%,water_cap_sweep,0.9,water_cap,spring,2.0,-0.0,0.8826935285271411,local conditional LP recourse shadow price,,,,,
+Water cap 90%,water_cap_sweep,0.9,water_cap,summer,2.0,-0.0,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 90%,water_cap_sweep,0.9,water_cap,autumn,2.0,-0.0,1.8204603274939029,local conditional LP recourse shadow price,,,,,
+Water cap 85%,water_cap_sweep,0.85,water_cap,winter,2.0,1.373626373626373,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 85%,water_cap_sweep,0.85,water_cap,spring,2.0,1.2019230769230764,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 85%,water_cap_sweep,0.85,water_cap,summer,2.0,0.8610792192881742,0.0,local conditional LP recourse shadow price,,,,,
+Water cap 85%,water_cap_sweep,0.85,water_cap,autumn,2.0,1.1538461538461533,0.0,local conditional LP recourse shadow price,,,,,
+,carbon_cap_sweep,,,,,,,,1.0,0.95,8.317229184102871,14.587772821842464,0.570150720447838
+,carbon_cap_sweep,,,,,,,,0.95,0.9,9.22406774240335,10.406872610254027,0.8863438698495026
+,carbon_cap_sweep,,,,,,,,0.9,0.85,20.24882643226374,12.497322716048359,1.6202531448004729
+,carbon_cap_sweep,,,,,,,,0.85,0.8,41.66087967770545,12.497322716048274,3.3335843703713577
+,carbon_cap_sweep,,,,,,,,0.8,0.75,43.9625006801416,12.497322716048359,3.5177534964098696

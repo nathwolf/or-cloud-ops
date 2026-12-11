@@ -1,0 +1,11 @@
+{
+ "gurobi": "12.0.3",
+ "python": "3.12.16",
+ "solves": "one thread, MIPGap 0",
+ "tolerance": 1e-05,
+ "solver_parameters": {
+  "Threads": 1,
+  "MIPGap": 0.0,
+  "IntFeasTol": 1e-09
+ }
+}

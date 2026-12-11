@@ -1,0 +1,61 @@
+{
+  "default": {
+    "cost": 6234.986932155765,
+    "cost_vs_p0_pct": 1.3839620725048407,
+    "carbon_target": 831.9412086603766,
+    "carbon": 831.9412086603766,
+    "residuals": {
+      "status": 2,
+      "has_solution": true,
+      "demand_error": 1.6342482922482304e-13,
+      "capacity_excess": 0,
+      "link_excess": 9.432951923911415e-15,
+      "strategic_excess": 0,
+      "integer_error": 1.6175317509655495e-06,
+      "carbon_error": 0.0,
+      "water_error": 0.0
+    },
+    "solver": {
+      "accounting_mode": "location_time",
+      "runtime_s": 0.4632539749145508,
+      "num_variables": 952,
+      "num_constraints": 1189,
+      "solution_count": 4,
+      "objective_bound": 6234.986932155765,
+      "mip_gap": 0.0
+    },
+    "parameters": {}
+  },
+  "tight": {
+    "cost": 6234.986938056884,
+    "cost_vs_p0_pct": 1.383962168459929,
+    "carbon_target": 831.9412086603766,
+    "carbon": 831.9412086603764,
+    "residuals": {
+      "status": 2,
+      "has_solution": true,
+      "demand_error": 0.0,
+      "capacity_excess": 1.0658141036401503e-13,
+      "link_excess": 0,
+      "strategic_excess": 0,
+      "integer_error": 0.0,
+      "carbon_error": 0.0,
+      "water_error": 0.0
+    },
+    "solver": {
+      "accounting_mode": "location_time",
+      "runtime_s": 0.37328195571899414,
+      "num_variables": 952,
+      "num_constraints": 1189,
+      "solution_count": 4,
+      "objective_bound": 6234.986938056885,
+      "mip_gap": 0.0
+    },
+    "parameters": {
+      "FeasibilityTol": 1e-09,
+      "OptimalityTol": 1e-09,
+      "IntFeasTol": 1e-09,
+      "MIPGapAbs": 0
+    }
+  }
+}

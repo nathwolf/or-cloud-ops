@@ -1,0 +1,9 @@
+country,year,value,unit,source,source_url,retrieved
+Finland,2025,58.752,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+France,2025,41.224,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+Germany,2025,334.117,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+Ireland,2025,261.386,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+Netherlands,2025,253.645,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+Poland,2025,590.814,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+Spain,2025,154.064,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
+Sweden,2025,35.579,gCO2e/kWh,Ember yearly electricity data,https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv,2026-12-11
