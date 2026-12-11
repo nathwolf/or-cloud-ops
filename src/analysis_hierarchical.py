@@ -70,7 +70,7 @@ def data_construction_rows(inst: HierarchicalCloudInstance) -> List[Dict[str, An
         },
         {
             "parameter_group": "Electricity/carbon factors",
-            "public_proxy_basis": "Ember 2024 national annual factors" if inst.metadata.get("carbon_source_rows") else "Constructed carbon assumptions",
+            "public_proxy_basis": ("Ember " + str(next(iter(inst.metadata["carbon_source_rows"].values()))['year']) + " national annual factors") if inst.metadata.get("carbon_source_rows") else "Constructed carbon assumptions",
             "proxy_or_transformation": "Divide gCO2/kWh by 1000; assume 1 kWh per service unit; synthetic seasonal/scenario multipliers. Lifecycle generation boundary, not Scope 2.",
             "role_in_model": "Expected CO2 accounting and carbon-cap constraints",
         },

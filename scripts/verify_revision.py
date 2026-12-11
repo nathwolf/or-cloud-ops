@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Fail-fast scientific checks on exported results, not implementation snapshots."""
-import json,sys
+import argparse,json,sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from src.models.hierarchical import instance_from_dict,solution_from_dict,make_public_calibrated_hierarchical_instance
 from src.contract_audit import residuals
 
-def verify(root):
+def verify(root, carbon_data=None):
  inst=instance_from_dict(json.loads((root/'instance.json').read_text()))
- src=pd.read_csv('data/public/carbon_2024.csv').set_index('country')
+ year=next(iter(inst.metadata['carbon_source_rows'].values()))['year']
+ src=pd.read_csv(carbon_data or f'data/public/carbon_{year}.csv').set_index('country')
+ assert set(src.year.astype(str))=={str(year)}, 'carbon year mismatch'
  for i in inst.I:
   mean=sum(inst.e_location[i,t,'base'] for t in inst.T)/len(inst.T)
   expected=src.loc[inst.metadata['site_info'][i]['country'],'value']/1000
@@ -48,4 +50,6 @@ def verify(root):
  else:raise AssertionError('unloaded calibration was accepted')
  print(f'PASS: {count} feasible saved solutions; source calibration, residuals, objective, caps, handoffs and accounting invariants')
 
-if __name__=='__main__':verify(Path(sys.argv[1] if len(sys.argv)>1 else 'artifacts/revision_2026_09_21'))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('results_dir',nargs='?',type=Path,default=Path('artifacts/revision_2026_09_21'));p.add_argument('--carbon-data',type=Path);a=p.parse_args()
+ verify(a.results_dir,a.carbon_data)

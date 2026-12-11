@@ -212,6 +212,9 @@ __marimo__/
 !/data/public/
 /data/public/*
 !/data/public/carbon_2024.csv
+!/data/public/carbon_2025.csv
+!/data/public/carbon_2025_source_rows.csv
+!/data/public/carbon_2025_provenance.json
 !/data/public/provenance.json
 !/data/public/README.md
 

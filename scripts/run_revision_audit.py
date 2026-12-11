@@ -14,8 +14,11 @@ from src.contract_audit import solve_contract, residuals, target_metrics
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--results-dir',default='results/revision_2026_09_21')
+    p.add_argument('--carbon-data',type=Path)
     args=p.parse_args();root=Path(args.results_dir)
     inst=instance_from_dict(json.loads((root/'instance.json').read_text()))
+    year=next(iter(inst.metadata['carbon_source_rows'].values()))['year']
+    carbon_data=args.carbon_data or Path(f'data/public/carbon_{year}.csv')
     def read(name):
         return solution_from_dict(json.loads((root/'solutions'/f'{name}.json').read_text()),inst)
     baseline=read('baseline');hard=read('handoff_hard_envelope')
@@ -55,7 +58,8 @@ def main():
     seed_rows=[]
     for seed in range(11,21):
         print('Replication seed',seed,flush=True)
-        ins=make_public_calibrated_hierarchical_instance(seed=seed,carbon_data_path='data/public/carbon_2024.csv')
+        ins=make_public_calibrated_hierarchical_instance(seed=seed,carbon_data_path=str(carbon_data))
+        assert ins.metadata['carbon_source_rows']==inst.metadata['carbon_source_rows'], 'mixed carbon inputs'
         b=solve_hierarchical_baseline(ins,mip_gap=0.0)
         h=solve_hierarchical_capped(ins,gamma_co2=.85*b.expected_co2,
              gamma_w_by_period={t:.9*v for t,v in b.period_water.items()},mip_gap=0.0)
@@ -74,7 +78,8 @@ def main():
     accounting.to_csv(root/'accounting_experiments.csv',index=False)
     manifest=dict(python=platform.python_version(),platform=platform.platform(),host=platform.node(),
       gurobi='.'.join(map(str,gp.gurobi.version())),threads=1,mip_gap_requested=0.0,
-      public_data_sha256=hashlib.sha256(Path('data/public/carbon_2024.csv').read_bytes()).hexdigest(),
+      carbon_data=str(carbon_data), carbon_year=year,
+      public_data_sha256=hashlib.sha256(carbon_data.read_bytes()).hexdigest(),
       source_sha256={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in
         [Path('src/models/hierarchical.py'),Path('src/contract_audit.py'),Path(__file__)]})
     (root/'audit_manifest.json').write_text(json.dumps(manifest,indent=2))

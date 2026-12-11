@@ -1,0 +1,16 @@
+{
+  "python": "3.13.12",
+  "gurobi": "13.0.2",
+  "threads": 1,
+  "mip_gap": 0,
+  "scope": "Pre-approval reoptimization; excludes sunk and conversion costs",
+  "source_sha256": {
+    "src/models/hierarchical.py": "b39557c39eac99059e1913773d104099a357dd6f7d269e3f4570daeaa5f0fd75",
+    "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+    "scripts/run_commitment_review.py": "487e6a6a77b6a13e362f531d37ba9cefa1cc19c0cf87a28cef1b4253e71ef829"
+  },
+  "input_sha256": "a88c70d1567839919bd4385a54f92288292b5d8a8bd22afa77cceda960ba17d2",
+  "carbon_data": "/home/ubuntu/ejdp-ember2025-2026-12-11/data/public/carbon_2025.csv",
+  "carbon_year": "2025",
+  "public_data_sha256": "fbd8ff69e75245641cbc3925d62b24f2e1b2cd02cd33cc65b8abde2bc346e854"
+}

@@ -28,6 +28,8 @@ def main():
  root=Path(a.results_dir);out=Path(a.output_dir);out.mkdir(parents=True,exist_ok=True)
  regimes=pd.read_csv(root/'planning_regime_comparison.csv'); audit=pd.read_csv(root/'handoff_audit.csv');seed=pd.read_csv(root/'seed_sensitivity.csv');cap=pd.read_csv(root/'cap_sweep.csv');acc=pd.read_csv(root/'accounting_experiments.csv');duals=pd.read_csv(root/'shadow_prices.csv')
  b=regimes.iloc[0];h=regimes.iloc[2];price=regimes.iloc[3];robust=audit[audit.experiment=='Scenario-wise targets / replan'].iloc[0]
+ price_params=json.loads((root/'solutions/internal_price_nearest_targets.json').read_text())['params']
+ price_label=f"Prices $({price_params.get('lambda_c',0):g},{price_params.get('lambda_w',0):g})$"
  vals=dict(CostPremium=100*(h.economic_cost/b.economic_cost-1),ExcessMinimum=audit.iloc[3].minimum_normalized_excess,
  WorstCarbon=audit.iloc[1].worst_carbon_ratio,WorstWater=audit.iloc[1].worst_water_ratio,
  RobustCost=robust.cost,RobustPremium=100*(robust.cost/b.economic_cost-1),RobustCarbon=100*robust.expected_carbon_ratio,
@@ -37,7 +39,7 @@ def main():
  (out/'results_numbers.tex').write_text('% Rounded for prose; exact values are in the generated tables and CSV files.\n'+
   '\n'.join('\\newcommand{\\'+k+'}{'+format(v,fmt[k])+'}' for k,v in vals.items())+'\n')
  rows=[]
- for label,r,ct,wt in [('Cost-only',b,'No','No'),('Expected targets',h,'Yes','Yes'),('Prices $(0,5)$',price,'Yes','Yes')]:
+ for label,r,ct,wt in [('Cost-only',b,'No','No'),('Expected targets',h,'Yes','Yes'),(price_label,price,price.co2_target_met.title(),price.water_target_met.title())]:
   rows.append([label,f'{r.economic_cost:,.1f}',f'{r.expected_co2:.1f}',f'{r.expected_water:.1f}',ct,wt])
  rows += [['Frozen cost-only','Infeasible','--','--','--','--'],['Scenario-wise targets',f'{robust.cost:,.1f}',f'{robust.expected_carbon_ratio*.85*b.expected_co2:.1f}',f'{sum(json.loads((root/"solutions/audit_6.json").read_text())["period_water"].values()):.1f}','Yes','Yes']]
  table(out,'table_revision_regimes','Costs, impacts and target compliance.','tab:regimes',
@@ -129,9 +131,11 @@ def export_case_study_figures(root, out, baseline, cap, save):
 
  carbon_cap=.85*base['expected_co2']
  water_caps={t:.9*v for t,v in base['period_water'].items()}
+ price_params=solution('internal_price_nearest_targets.json')['params']
+ price_label=f"Prices ({price_params.get('lambda_c',0):g}, {price_params.get('lambda_w',0):g})"
  rows=[]
  for label,name in [('Cost-only','baseline.json'),('Expected targets','handoff_hard_envelope.json'),
-                    ('Prices (0, 5)','internal_price_nearest_targets.json'),
+                    (price_label,'internal_price_nearest_targets.json'),
                     ('Scenario-wise targets','audit_6.json')]:
   sol=solution(name)
   water={(t,w):0. for t in instance['T'] for w in instance['Omega']}

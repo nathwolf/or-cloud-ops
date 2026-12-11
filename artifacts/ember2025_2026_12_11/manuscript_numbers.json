@@ -1,0 +1,46 @@
+{
+  "carbon_cap": 212.45448617282113,
+  "water_change_carbon_min_pct": -3.3269599033057817,
+  "water_change_carbon_max_pct": 0.6637535878962764,
+  "joint_water_change_pct": -10.740436168720613,
+  "annual_carbon_excess_pct": 0.4651167563484604,
+  "robust_headroom_pct": 3.8690260742652693,
+  "price_premium_pct": 2.881995296353601,
+  "joint_premium_pct": 2.729235994849266,
+  "capacity_by_site": {
+    "C1": {
+      "baseline": 108.0,
+      "joint": 108.0
+    },
+    "C2": {
+      "baseline": 108.62815009434213,
+      "joint": 114.017019123702
+    },
+    "C3": {
+      "baseline": 102.3611294940511,
+      "joint": 59.24932410027678
+    },
+    "C4": {
+      "baseline": 17.600739564720172,
+      "joint": 17.600739564720172
+    },
+    "S1": {
+      "baseline": 21.103505038174575,
+      "joint": 60.29572868049891
+    },
+    "S2": {
+      "baseline": 0.0,
+      "joint": 0.0
+    },
+    "S3": {
+      "baseline": 28.992997891729257,
+      "joint": 27.52371061381953
+    },
+    "S4": {
+      "baseline": 0.0,
+      "joint": 0.0
+    }
+  },
+  "added_links": 4,
+  "removed_links": 3
+}

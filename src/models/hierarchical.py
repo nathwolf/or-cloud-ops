@@ -981,11 +981,18 @@ def make_public_calibrated_hierarchical_instance(
     carbon_rows = {}
     if carbon_data_path is not None:
         with Path(carbon_data_path).open(newline="") as stream:
-            carbon_rows = {row["country"]: row for row in csv.DictReader(stream)}
+            records = list(csv.DictReader(stream))
+        carbon_rows = {row["country"]: row for row in records}
+        if len(carbon_rows) != len(records) or not records:
+            raise ValueError("Carbon input must have unique countries and at least one observation")
+        if len({int(row['year']) for row in records}) != 1:
+            raise ValueError("Carbon observations must all use the same year")
         for i in I:
             row = carbon_rows[site_info[i]["country"]]
-            if row["unit"] != "gCO2/kWh" or int(row["year"]) != 2024:
-                raise ValueError("Expected Ember 2024 carbon intensity in gCO2/kWh")
+            if row["unit"] not in {"gCO2/kWh", "gCO2e/kWh"}:
+                raise ValueError("Expected Ember lifecycle carbon intensity in gCO2e/kWh (legacy gCO2/kWh accepted)")
+            if not math.isfinite(float(row['value'])) or float(row['value']) < 0:
+                raise ValueError("Carbon intensities must be finite and nonnegative")
             proxy_e[i] = float(row["value"]) / 1000.0
         calibration_status = "public_carbon_with_synthetic_operations"
     elif calibration_status != "public_proxy":

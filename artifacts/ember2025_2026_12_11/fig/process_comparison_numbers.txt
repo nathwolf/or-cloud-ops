@@ -1,0 +1,18 @@
+cases: 120
+contract_met: 120
+contract_at_integrated: 100
+contract_premium_max: 4.1
+contract_rounds: {1.0: 10, 2.0: 68, 3.0: 42}
+contract_scope: {'capacity+links': 68, 'all': 42, 'links': 9, 'capacity': 1}
+contract_sites_reopened_by_family_target: {('generated', 'both'): 22, ('generated', 'water'): 20}
+contract_without_sites: 78
+contract_without_sites_at_integrated: 58
+contract_rounds3_by_family_target: {('generated', 'both'): 22, ('generated', 'water'): 20}
+sequential_met: 0
+sequential_excess_mean: 0.378
+single_link_share_calibrated: 0.975
+single_link_share_generated: 0.814
+redundancy_h0_met: 2
+redundancy_h10_met: 27
+redundancy_h10_prem_min: 8.0
+redundancy_h10_prem_max: 18.9

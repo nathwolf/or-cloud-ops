@@ -1,5 +1,74 @@
 # Experiment guide
 
+## Current manuscript: Ember 2025 rerun (11 December 2026)
+
+The current results are in `artifacts/ember2025_2026_12_11/`. The `main/`, `experiment_controls/` and `process_comparison/` directories are the **OVH** results used in the paper. `verification/local/` and `verification/ovh/` retain both complete runs, including saved decisions and environment metadata. The earlier September and December archives use Ember 2024 and remain unchanged.
+
+Eight 2025 total-generation lifecycle intensities were retrieved from Ember on 11 December 2026. The former long-format download now redirects users through a migration notice; the current wide-format release contains `Emissions intensity (gCO2e/kWh)`. The exact selected source rows, original-download SHA-256, attribution and extraction code are included. See `data/public/carbon_2025_provenance.json` and `data/public/README.md`.
+
+| Country | 2025 gCO2e/kWh |
+| --- | ---: |
+| Finland | 58.752 |
+| France | 41.224 |
+| Germany | 334.117 |
+| Ireland | 261.386 |
+| Netherlands | 253.645 |
+| Poland | 590.814 |
+| Spain | 154.064 |
+| Sweden | 35.579 |
+
+### Verify saved evidence without optimizing
+
+```sh
+python scripts/check_release.py --carbon-data data/public/carbon_2025.csv
+python scripts/verify_revision.py artifacts/ember2025_2026_12_11/main --carbon-data data/public/carbon_2025.csv
+python scripts/run_commitment_review.py --verify-only --output-dir artifacts/ember2025_2026_12_11/main/commitment_review
+python scripts/run_handoff_diagnostics.py --verify-only --reference-dir artifacts/ember2025_2026_12_11/main --output-dir artifacts/ember2025_2026_12_11/main/handoff_diagnostics
+```
+
+The release check verifies every archive checksum, both input years, the experimental source hashes, the OVH provenance of all published scientific CSVs, and recomputes the 23-table cross-platform comparison. The main residual check verifies 78 feasible saved solutions; recorded infeasibility is reproduced by the full solver runs, not proved by reading a status code.
+
+### Repeat the full current study
+
+Use an active suitable Gurobi license. The pinned requirements use Gurobi 12.0.3. OVH used Python 3.13.12 / Gurobi 13.0.2; the independent macOS run used Python 3.12.16 / Gurobi 12.0.3. Both runs completed the entire main pipeline, 40 target controls and all 600 process rows (120 cases). The runner refuses a nonempty output directory and records versions, input/source hashes, start/end timestamps and exit codes. It does not record license credentials.
+
+```sh
+python scripts/run_carbon_update.py --carbon-data data/public/carbon_2025.csv --output-dir results/ember2025/local
+```
+
+Run the same command with a separate output directory on the second machine, copy its output to `results/ember2025/ovh/`, then compare:
+
+```sh
+python scripts/verify_carbon_update.py results/ember2025
+```
+
+Every status and categorical process outcome matches. All numerical CSV fields agree at absolute tolerance `1e-8`, with four explicitly documented secondary-impact exceptions for the **annual-factor alternative optimum**. Both annual solutions have the same optimal cost (4603.810758), sites, capacity and links, but different equally optimal allocations: seasonal re-evaluation gives carbon 213.442648 on OVH and 213.466281 locally, and water 532.177529 versus 532.153677. Both exceed the 212.454486 carbon cap by about 0.5%. The verifier independently checks these saved optima and recalculates those fields; it does not call their impacts identical. The OVH representative is reported in the paper. Instance generation differs by less than `1e-12` from platform floating-point arithmetic; structural and categorical inputs match.
+
+The process comparison uses `IntFeasTol=1e-9`, one thread and zero relative MIP gap, preserving the original continuous-solver tolerances. Full metadata and the alternative-optimum evidence are in `cross_platform_verification.json`.
+
+### Export current figures and tables
+
+With the LaTeX/rendering dependencies installed:
+
+```sh
+python scripts/export_revision.py --results-dir artifacts/ember2025_2026_12_11/main --commitment-dir artifacts/ember2025_2026_12_11/main/commitment_review --diagnostic-dir artifacts/ember2025_2026_12_11/main/handoff_diagnostics --output-dir results/ember2025_figures
+python scripts/make_scope_table.py artifacts/ember2025_2026_12_11/experiment_controls/experiment_controls.csv artifacts/ember2025_2026_12_11/main/commitment_review/commitment_review.csv artifacts/ember2025_2026_12_11/main/handoff_diagnostics/diagnostics.csv results/ember2025_figures/table_revision_scope.tex --allow-changed-summary
+python scripts/make_process_table.py artifacts/ember2025_2026_12_11/process_comparison/process_comparison.csv results/ember2025_figures
+```
+
+`--allow-changed-summary` makes the scope exporter report the changed summary explicitly, while preserving its historical 2024 assertions by default. It still validates case counts, uniqueness and solver statuses. `latex/fig/` and the new artifact's `fig/` contain the current OVH exports. Earlier figures remain in the historical artifacts.
+
+### Updated findings
+
+The expected-target premium remains 2.729%, and the scenario-wise premium remains 26.428%. Carbon-only revision of links costs 2.6% (formerly 1.6%); reopening both capacity and links costs 0.8%. Joint 5–20% reductions cost 0.5–11.1% (formerly 0.7–11.1%). Links-only minimum target excess becomes 0.278 (formerly 0.281). Carbon-only plans change water use by −3.3% to +0.7% (formerly −3.6% to +0.7%). The annual-factor seasonal excess rounds to 0.5% (formerly 0.4%).
+
+The two redundancy rules meet targets in 2 and 27 of 120 cases. Among the latter, premiums now range from 8.0% to 18.9% (formerly 17.4% maximum). The protocol still succeeds without reopening sites in 78 cases, with 58 at integrated cost and maximum extra cost 4.1%. Ten cases finish in round one, 68 in round two and 42 in round three. Only generated networks need site changes: 20 water-target and 22 combined-target cases. These are constructed planning results, not operator expenditure or organizational-performance estimates.
+
+The commands below document the **historical 2024 study**. Defaults in older entry points remain 2024 for backward compatibility; always pass `--carbon-data data/public/carbon_2025.csv` or use the current runner for the current study.
+
+## Historical Ember 2024 study
+
+
 Run commands from the repository root. The frozen reference archive is `artifacts/revision_2026_09_21/`; new runs belong in `results/`.
 
 ## Workflow

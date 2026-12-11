@@ -1,0 +1,696 @@
+{
+  "verified_at_utc": "2026-12-11T10:36:19.980151+00:00",
+  "passed": true,
+  "complete": true,
+  "absolute_tolerance": 1e-08,
+  "relative_tolerance": 0,
+  "input_instances_identical": false,
+  "environments": {
+    "local": {
+      "started_at_utc": "2026-12-11T10:27:23.511687+00:00",
+      "success": true,
+      "python": "3.12.16",
+      "platform": "macOS-26.6.1-arm64-arm-64bit",
+      "gurobi": "12.0.3",
+      "carbon_data": "carbon_2025.csv",
+      "carbon_data_sha256": "fbd8ff69e75245641cbc3925d62b24f2e1b2cd02cd33cc65b8abde2bc346e854",
+      "source_sha256": {
+        "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69",
+        "scripts/process_comparison.py": "67e7f485a8eb4f64c1180d8e7708d5a9f41cfc3308cc5e3aa8822c53afedf32c",
+        "scripts/run_all.py": "8ddbe5b14ad0f72c1647184ea31e3526025fcdd8b64b476ed08e5f64f3794042",
+        "scripts/run_carbon_update.py": "c9f4a22ddef22c07a8df3758fbe79cf84283b1db6a75eb8f3bb00371c60d8098",
+        "scripts/run_commitment_review.py": "487e6a6a77b6a13e362f531d37ba9cefa1cc19c0cf87a28cef1b4253e71ef829",
+        "scripts/run_handoff_diagnostics.py": "7bf9b074a72532435c6d1c2d647e487d3cebf92fad2b6275fee4bc83696b1fb7",
+        "scripts/run_hierarchical_experiments.py": "476a7dab8cb4ee763314af3c56ebb762e1fe5f738fb6eed75ee3e9af83a4ddc4",
+        "scripts/run_revision_audit.py": "dc5c4bbde3b7e901fa052734c20ff289e1d26993448ef0501af95b2eaff756cc",
+        "scripts/verify_revision.py": "1f1903d7f3ab55e5cd87161b951ffcd6402ebb29ef88a3fdb1ca39a97df5e598",
+        "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+        "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+        "src/analysis_hierarchical.py": "76163f7fe90ff71ebd01465c2846586ef62313f33acdd9a17438cffacd77e45a",
+        "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+        "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+        "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+        "src/models/hierarchical.py": "b39557c39eac99059e1913773d104099a357dd6f7d269e3f4570daeaa5f0fd75",
+        "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+        "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+        "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+        "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35"
+      },
+      "exit_codes": {
+        "main": 0,
+        "experiment_controls": 0,
+        "process_comparison": 0
+      },
+      "finished_at_utc": "2026-12-11T10:33:58.847123+00:00"
+    },
+    "ovh": {
+      "started_at_utc": "2026-12-11T10:27:23.486606+00:00",
+      "success": true,
+      "python": "3.13.12",
+      "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.41",
+      "gurobi": "13.0.2",
+      "carbon_data": "carbon_2025.csv",
+      "carbon_data_sha256": "fbd8ff69e75245641cbc3925d62b24f2e1b2cd02cd33cc65b8abde2bc346e854",
+      "source_sha256": {
+        "scripts/check_experiment_controls.py": "b4809da206a0e7a54f718cbc0a3eaa27be257a8fbd32b65cb6ce5324fe156d69",
+        "scripts/process_comparison.py": "67e7f485a8eb4f64c1180d8e7708d5a9f41cfc3308cc5e3aa8822c53afedf32c",
+        "scripts/run_all.py": "8ddbe5b14ad0f72c1647184ea31e3526025fcdd8b64b476ed08e5f64f3794042",
+        "scripts/run_carbon_update.py": "c9f4a22ddef22c07a8df3758fbe79cf84283b1db6a75eb8f3bb00371c60d8098",
+        "scripts/run_commitment_review.py": "487e6a6a77b6a13e362f531d37ba9cefa1cc19c0cf87a28cef1b4253e71ef829",
+        "scripts/run_handoff_diagnostics.py": "7bf9b074a72532435c6d1c2d647e487d3cebf92fad2b6275fee4bc83696b1fb7",
+        "scripts/run_hierarchical_experiments.py": "476a7dab8cb4ee763314af3c56ebb762e1fe5f738fb6eed75ee3e9af83a4ddc4",
+        "scripts/run_revision_audit.py": "dc5c4bbde3b7e901fa052734c20ff289e1d26993448ef0501af95b2eaff756cc",
+        "scripts/verify_revision.py": "1f1903d7f3ab55e5cd87161b951ffcd6402ebb29ef88a3fdb1ca39a97df5e598",
+        "src/__init__.py": "594244e34c073ae9b0406c7c38913bf9ff0cb6fabef1fa0e94cce8fff0b5d642",
+        "src/analysis.py": "38e5611dab00a8f128aedf356d6a374ba6ee53549a4a830fe9cc8b7b7f9478e4",
+        "src/analysis_hierarchical.py": "76163f7fe90ff71ebd01465c2846586ef62313f33acdd9a17438cffacd77e45a",
+        "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+        "src/models/__init__.py": "6929983b0fe615d2536b091c26375375499da11d78027f134b224d3f735e53a0",
+        "src/models/cflp.py": "236af0565e092f6f66aeec9a100cc921589cbcc328feab34f74be099ae013d51",
+        "src/models/hierarchical.py": "b39557c39eac99059e1913773d104099a357dd6f7d269e3f4570daeaa5f0fd75",
+        "src/plots.py": "80b087eb1b9207a0f6dfa37bd15dce6923544c8b3d7a271a6e15fa0b4cc406cd",
+        "src/plots_hierarchical.py": "03594f2a2c3cd180c019fcc69fa7e0b6f191b2731880c1a2b733fb0136f4b80c",
+        "src/plots_new.py": "bbc112fea654a424cbb73bad7080b8529babe410a50cb1cc7b10a0812709c775",
+        "src/utils.py": "4d296574f5ff17d80a516e8e0208c237e7f7b7ec5524b75c573a29c1dbc71b35"
+      },
+      "exit_codes": {
+        "main": 0,
+        "experiment_controls": 0,
+        "process_comparison": 0
+      },
+      "finished_at_utc": "2026-12-11T10:34:49.575193+00:00"
+    }
+  },
+  "comparisons": {
+    "main/accounting_experiments.csv": {
+      "rows": 8,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "co2_intensity": 0,
+        "committed_capacity": 3.979039320256561e-13,
+        "economic_cost": 2.7284841053187847e-12,
+        "expected_co2": 2.842170943040401e-14,
+        "expected_water": 0.023851966488564358,
+        "first_stage_cost": 2.7284841053187847e-12,
+        "interconnect_cost_multiplier": 0,
+        "latency_proxy": 0,
+        "num_opened_sites": 0,
+        "objective": 6.366462912410498e-12,
+        "operating_cost": 0,
+        "status": 0,
+        "water_intensity": 1.9049457117170654e-05,
+        "co2_slack": 5.684341886080803e-14,
+        "common_boundary_carbon": 0.023633161579141415,
+        "gamma_co2": 5.684341886080802e-14
+      },
+      "mismatch_count": 3,
+      "mismatch_examples": [
+        {
+          "key": [
+            "location_annual cap 85%"
+          ],
+          "column": "common_boundary_carbon",
+          "left": "213.4662807492041",
+          "right": "213.44264758762495"
+        },
+        {
+          "key": [
+            "location_annual cap 85%"
+          ],
+          "column": "expected_water",
+          "left": "532.1536766487043",
+          "right": "532.1775286151928"
+        },
+        {
+          "key": [
+            "location_annual cap 85%"
+          ],
+          "column": "water_intensity",
+          "left": "0.425006409760374",
+          "right": "0.4250254592174912"
+        }
+      ],
+      "raw_values_equal_within_tolerance": false,
+      "verified_alternative_optimum": true
+    },
+    "main/allocation_by_site_workload.csv": {
+      "rows": 20,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "expected_flow": 3.659295089164516e-13
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/binding_constraints.csv": {
+      "rows": 27,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "cap": 0,
+        "slack": 5.684341886080802e-14,
+        "used": 5.684341886080802e-14
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/cap_sweep.csv": {
+      "rows": 6,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "alpha": 0,
+        "co2_intensity": 2.7755575615628914e-17,
+        "co2_slack": 5.684341886080802e-14,
+        "committed_capacity": 8.526512829121202e-13,
+        "economic_cost": 6.366462912410498e-12,
+        "expected_co2": 5.684341886080802e-14,
+        "expected_water": 2.2737367544323206e-13,
+        "first_stage_cost": 6.821210263296962e-12,
+        "gamma_co2": 0,
+        "interconnect_cost_multiplier": 0,
+        "latency_proxy": 0,
+        "num_opened_sites": 0,
+        "objective": 7.275957614183426e-12,
+        "operating_cost": 4.547473508864641e-13,
+        "status": 0,
+        "water_intensity": 2.220446049250313e-16
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/commitment_review/commitment_review.csv": {
+      "rows": 50,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "added_links": 0,
+        "capacity_change_l1": 1.6058265828178264e-12,
+        "cost_increase_pct": 1.3322676295501878e-13,
+        "economic_cost": 1.8189894035458565e-12,
+        "expected_carbon_ratio": 5.440092820663267e-15,
+        "expected_water_ratio": 4.218847493575595e-15,
+        "removed_links": 0,
+        "status": 0,
+        "worst_carbon_ratio": 6.8833827526759706e-15,
+        "worst_water_ratio": 5.329070518200751e-15
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/compact_sensitivity.csv": {
+      "rows": 8,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "economic_cost": 1.546140993013978e-11,
+        "expected_co2": 1.9326762412674725e-12,
+        "expected_water": 0.023851966488564358
+      },
+      "mismatch_count": 1,
+      "mismatch_examples": [
+        {
+          "key": [
+            "Accounting: location_annual"
+          ],
+          "column": "expected_water",
+          "left": "532.1536766487043",
+          "right": "532.1775286151928"
+        }
+      ],
+      "raw_values_equal_within_tolerance": false,
+      "verified_alternative_optimum": true
+    },
+    "main/data_construction.csv": {
+      "rows": 9,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {},
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/eligibility_experiments.csv": {
+      "rows": 4,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "co2_intensity": 1.5265566588595902e-15,
+        "committed_capacity": 8.526512829121202e-13,
+        "economic_cost": 1.546140993013978e-11,
+        "expected_co2": 1.9326762412674725e-12,
+        "expected_water": 3.296918293926865e-12,
+        "first_stage_cost": 6.821210263296962e-12,
+        "interconnect_cost_multiplier": 0,
+        "latency_proxy": 0,
+        "num_opened_sites": 0,
+        "objective": 1.4551915228366852e-11,
+        "operating_cost": 8.412825991399586e-12,
+        "status": 0,
+        "water_intensity": 2.609024107869118e-15
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/handoff_audit.csv": {
+      "rows": 7,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "cost": 2.7284841053187847e-12,
+        "expected_carbon_ratio": 4.440892098500626e-16,
+        "expected_water_ratio": 4.440892098500626e-16,
+        "status": 0,
+        "worst_carbon_ratio": 2.220446049250313e-16,
+        "worst_water_ratio": 6.661338147750939e-16,
+        "minimum_normalized_excess": 1.1102230246251565e-16
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/handoff_diagnostics/diagnostics.csv": {
+      "rows": 5,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "autumn_water_excess": 0,
+        "carbon_excess": 6.661338147750939e-16,
+        "minimum_sum": 1.7208456881689926e-15,
+        "spring_water_excess": 6.661338147750939e-16,
+        "summer_water_excess": 2.4424906541753444e-15,
+        "winter_water_excess": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/instance_summary.csv": {
+      "rows": 8,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "value": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/kpi_summary.csv": {
+      "rows": 6,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "co2_intensity": 4.163336342344337e-17,
+        "committed_capacity": 3.979039320256561e-13,
+        "economic_cost": 3.637978807091713e-12,
+        "expected_co2": 5.684341886080802e-14,
+        "expected_water": 1.1368683772161603e-13,
+        "first_stage_cost": 2.7284841053187847e-12,
+        "interconnect_cost_multiplier": 0,
+        "latency_proxy": 0,
+        "num_opened_sites": 0,
+        "objective": 7.275957614183426e-12,
+        "operating_cost": 2.2737367544323206e-13,
+        "status": 0,
+        "water_intensity": 1.1102230246251565e-16,
+        "co2_slack": 5.684341886080802e-14,
+        "gamma_co2": 0,
+        "water_cap_autumn": 0,
+        "water_cap_spring": 0,
+        "water_cap_summer": 0,
+        "water_cap_winter": 0,
+        "water_slack_autumn": 0,
+        "water_slack_spring": 1.4210854715202004e-14,
+        "water_slack_summer": 5.684341886080802e-14,
+        "water_slack_winter": 1.4210854715202004e-14,
+        "water_used_autumn": 0,
+        "water_used_spring": 1.4210854715202004e-14,
+        "water_used_summer": 5.684341886080802e-14,
+        "water_used_winter": 1.4210854715202004e-14,
+        "lambda_c": 0,
+        "lambda_w": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/planning_regime_comparison.csv": {
+      "rows": 4,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "economic_cost": 3.637978807091713e-12,
+        "expected_co2": 2.842170943040401e-14,
+        "expected_water": 5.684341886080802e-14,
+        "num_opened_sites": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/seed_sensitivity.csv": {
+      "rows": 10,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "baseline_status": 0,
+        "capacity_excess": 1.1368683772161603e-13,
+        "carbon_error": 0,
+        "cost_increase_pct": 1.3322676295501878e-13,
+        "demand_error": 5.684341886080802e-14,
+        "frozen_status": 0,
+        "hard_status": 0,
+        "integer_error": 0,
+        "link_excess": 1.0658141036401503e-14,
+        "status": 0,
+        "strategic_excess": 0,
+        "water_error": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/shadow_prices.csv": {
+      "rows": 27,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "delta_co2": 5.684341886080802e-14,
+        "delta_cost": 6.366462912410498e-12,
+        "interval_abatement_cost": 5.013767179207207e-13,
+        "shadow_price": 0,
+        "slack": 1.2434497875801753e-14,
+        "status": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/site_selection.csv": {
+      "rows": 48,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "committed_capacity": 5.577760475716786e-13,
+        "open": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/stress_tests.csv": {
+      "rows": 8,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "status": 0,
+        "expected_carbon_ratio": 0,
+        "expected_water_ratio": 0,
+        "worst_carbon_ratio": 0,
+        "worst_water_ratio": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/supplement/price_cap_equivalence.csv": {
+      "rows": 6,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "cap_co2": 5.684341886080802e-14,
+        "cap_cost": 6.366462912410498e-12,
+        "co2_gap": 5.684341886080802e-14,
+        "cost_gap": 6.366462912410498e-12,
+        "nearest_lambda_c": 0,
+        "nearest_lambda_w": 0,
+        "price_co2": 0,
+        "price_cost": 3.637978807091713e-12
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/supplement/price_sweep.csv": {
+      "rows": 49,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "co2_intensity": 2.5673907444456745e-16,
+        "committed_capacity": 2.7284841053187847e-12,
+        "economic_cost": 2.9103830456733704e-11,
+        "expected_co2": 3.268496584496461e-13,
+        "expected_water": 1.7053025658242404e-12,
+        "first_stage_cost": 2.2737367544323206e-11,
+        "interconnect_cost_multiplier": 0,
+        "lambda_c": 0,
+        "lambda_w": 0,
+        "latency_proxy": 2.5579538487363607e-12,
+        "num_opened_sites": 0,
+        "objective": 7.275957614183426e-11,
+        "operating_cost": 6.366462912410498e-12,
+        "status": 0,
+        "water_intensity": 1.3322676295501878e-15
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/supplement/water_experiments.csv": {
+      "rows": 4,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "active_links": 0,
+        "co2_intensity": 2.7755575615628914e-17,
+        "committed_capacity": 2.8421709430404007e-13,
+        "economic_cost": 2.7284841053187847e-12,
+        "expected_co2": 5.684341886080802e-14,
+        "expected_water": 5.684341886080802e-14,
+        "first_stage_cost": 2.2737367544323206e-12,
+        "interconnect_cost_multiplier": 0,
+        "latency_proxy": 0,
+        "num_opened_sites": 0,
+        "objective": 6.366462912410498e-12,
+        "operating_cost": 0,
+        "status": 0,
+        "water_cap_autumn": 0,
+        "water_cap_factor": 0,
+        "water_cap_spring": 0,
+        "water_cap_summer": 0,
+        "water_cap_winter": 0,
+        "water_intensity": 5.551115123125783e-17,
+        "water_slack_autumn": 1.4210854715202004e-14,
+        "water_slack_spring": 1.4210854715202004e-14,
+        "water_slack_summer": 2.842170943040401e-14,
+        "water_slack_winter": 0,
+        "water_used_autumn": 1.4210854715202004e-14,
+        "water_used_spring": 1.4210854715202004e-14,
+        "water_used_summer": 2.842170943040401e-14,
+        "water_used_winter": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "main/verification.csv": {
+      "rows": 75,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_excess": 1.4868106745780096e-11,
+        "carbon_error": 0,
+        "demand_error": 1.5582202195218997e-11,
+        "integer_error": 0,
+        "link_excess": 3.993250174971763e-12,
+        "status": 0,
+        "strategic_excess": 0,
+        "water_error": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "process_comparison/process_comparison.csv": {
+      "rows": 600,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "capacity_moved_share": 5.3013149425851225e-15,
+        "cost_vs_joint_pct": 7.762679388179095e-13,
+        "cost_vs_p0_pct": 9.112710586123285e-13,
+        "links_changed": 0,
+        "min_excess": 2.5701663020072374e-14,
+        "rounds": 0,
+        "single_link_share": 0,
+        "sites_changed": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    },
+    "experiment_controls/experiment_controls.csv": {
+      "rows": 40,
+      "passed": true,
+      "statuses_and_feasibility_equal": true,
+      "categorical_fields_equal": true,
+      "max_absolute_differences": {
+        "cost": 3.637978807091713e-12,
+        "cost_increase_pct": 1.3322676295501878e-13,
+        "status": 0
+      },
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "raw_values_equal_within_tolerance": true
+    }
+  },
+  "inputs_verified": true,
+  "input_absolute_tolerance": 1e-12,
+  "input_max_absolute_differences": {
+    "main/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_11/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_12/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_13/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_14/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_15/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_16/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_17/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_18/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_19/instance.json": 2.1316282072803006e-14,
+    "main/commitment_review/seed_20/instance.json": 2.1316282072803006e-14
+  },
+  "annual_factor_alternative_optima": {
+    "same_primary_optimum_and_infrastructure": true,
+    "solutions": {
+      "local": {
+        "economic_cost": 4603.810758133794,
+        "objective_bound": 4603.810758133793,
+        "expected_water": 532.1536766487043,
+        "own_boundary_carbon": 212.45448617282128,
+        "common_boundary_carbon": 213.4662807492041,
+        "residuals": {
+          "status": 2,
+          "has_solution": true,
+          "demand_error": 7.105427357601002e-15,
+          "capacity_excess": 1.4210854715202004e-14,
+          "link_excess": 0,
+          "strategic_excess": 0,
+          "integer_error": 0.0,
+          "carbon_error": 0.0,
+          "water_error": 0.0
+        },
+        "water_intensity": 0.42500640976037407
+      },
+      "ovh": {
+        "economic_cost": 4603.810758133794,
+        "objective_bound": 4603.810758133794,
+        "expected_water": 532.1775286151928,
+        "own_boundary_carbon": 212.45448617282128,
+        "common_boundary_carbon": 213.44264758762495,
+        "residuals": {
+          "status": 2,
+          "has_solution": true,
+          "demand_error": 1.4210854715202004e-14,
+          "capacity_excess": 2.842170943040401e-14,
+          "link_excess": 1.4210854715202004e-14,
+          "strategic_excess": 0,
+          "integer_error": 0.0,
+          "carbon_error": 0.0,
+          "water_error": 0.0
+        },
+        "water_intensity": 0.4250254592174912
+      }
+    },
+    "note": "Secondary water use and seasonal carbon re-evaluation are not unique under the annual-factor cost objective. OVH is the reported representative; the local value is retained explicitly."
+  },
+  "csv_sha256": {
+    "local": {
+      "main/accounting_experiments.csv": "a81947fb55889cc78c6233a644e454b8de26fe401c1bdc4a3a658de81b4adf82",
+      "main/allocation_by_site_workload.csv": "2afa3c3d51c413415b2dd7f189a1b6a1973fcb663c5bc76d49c32e6e297177ef",
+      "main/binding_constraints.csv": "381b9ddefd8d11b3bdfa897410a24eb8bd662974fcfc1cf35d18f2d3a357b6aa",
+      "main/cap_sweep.csv": "5019b2f8d86d7410c40bc488cc5f1755b2eed47a610be46ad253a3656c659569",
+      "main/commitment_review/commitment_review.csv": "182a5ae81db652588f1ad46917f510eeb843baafe3fc774ebb444e459e0c44b3",
+      "main/compact_sensitivity.csv": "440c7486566e449d7993a498b7555da7e4ac86fbfa7de9cb3f4a37afdeab714f",
+      "main/data_construction.csv": "22b37dbc711b26b6d330e10cc635def672c286a2a1f27bbd0c3c151b19713668",
+      "main/eligibility_experiments.csv": "dfa40c5666aa0686a610094316a5f57c85bdf1eac4705665ad9a81fd1907761e",
+      "main/handoff_audit.csv": "bfbc4cfb5cb6f8a9e5562e117d234532c8eebf8e0a4ed7fc110c418f0684fc8f",
+      "main/handoff_diagnostics/diagnostics.csv": "525304112cc5c6a1cd27d11d747b61cf6e413764a54376f314a5d017bd162653",
+      "main/instance_summary.csv": "b11881fc0ca3bd78dff34dbf5bf3d829e7f231b94ba5e244d78b32bdd1e26960",
+      "main/kpi_summary.csv": "de2fe68dbafcae2b0b3ec91cf485889c2efdc7a2d91262d1ff700ec89a086117",
+      "main/planning_regime_comparison.csv": "a8c892388b658b27af0c1b81152e3f78d8c0355feaea27878314c788d80c9b63",
+      "main/seed_sensitivity.csv": "720b08e9910c43c23a7dc056f403d27102a7538c342a7476a11cf3915d9ca1f3",
+      "main/shadow_prices.csv": "5f162393077b4e4f3f38bf893713d898a676efc97b8db173be746abebfe49857",
+      "main/site_selection.csv": "7f74aec50dbcf4f7e4a04e35bdde27ea509596f6cb6f55b14d22d7f3889f02fc",
+      "main/stress_tests.csv": "9aa8caf919fa60834a28ec84c9b65c63302033e14df00d3e585a78a849fea11c",
+      "main/supplement/price_cap_equivalence.csv": "9a36cfad490fbfedeae6a1388757bf468ac84c8f854094b24bd14b67ad5782eb",
+      "main/supplement/price_sweep.csv": "5c177b5856dbbda66f478c4931cb46466a8ef03ee99b67eb2e2e65247e7ea5b3",
+      "main/supplement/water_experiments.csv": "9c44276ca7e48e04ef01ef101260265027200717298af7f144f0f3d3c6a6123d",
+      "main/verification.csv": "70a66bbf7909fe7eb1cd2e31ec549b8c78b548f84bdcf9728068ebd820dfc56b",
+      "process_comparison/process_comparison.csv": "a02ed5e55f600c2a48a83c87bd82d8c679841699580b92960c3406ec5a9f2043",
+      "experiment_controls/experiment_controls.csv": "b305454b91224880c69c37d5df94bed15824339af9263b94d8caa682a1ce8c5f"
+    },
+    "ovh": {
+      "main/accounting_experiments.csv": "7fa103fca47d3929cde5738cba0a0304677bdcc4bea5739ebbb105ef5ca3ca62",
+      "main/allocation_by_site_workload.csv": "e9df09d8f01ec9092fe75fdb40f8cbebcc640372df653f5fc0a67cb7b2bd222f",
+      "main/binding_constraints.csv": "d7dbb1ccf33d6f5166c9ad58b27c4627b413b52003e5336698877dd711140a79",
+      "main/cap_sweep.csv": "226b15d8067a5424491d2b7ad8d5eff518d94744b8c40cdcefad33e0e0fa0660",
+      "main/commitment_review/commitment_review.csv": "8eea7283b9abfbce108f6190d73bc3ed2e4bede21c7adde054a995a1aee42b9b",
+      "main/compact_sensitivity.csv": "d831e2af6213e46e66e30512b852df3b62fb896956047d30ef374904c2b4ca6a",
+      "main/data_construction.csv": "22b37dbc711b26b6d330e10cc635def672c286a2a1f27bbd0c3c151b19713668",
+      "main/eligibility_experiments.csv": "2b4bb85fe0e75dd385789280b8cc0b16d0ac32e470864a7c02a9c7418814ef32",
+      "main/handoff_audit.csv": "b8c14ccf86536f110ff44c3920dc4ebf905585112980480cc8dd6215911ec15b",
+      "main/handoff_diagnostics/diagnostics.csv": "71654ec6d4077147660ab4a15e0f52f3084030caed7391b6646ff12733fcbd9b",
+      "main/instance_summary.csv": "b11881fc0ca3bd78dff34dbf5bf3d829e7f231b94ba5e244d78b32bdd1e26960",
+      "main/kpi_summary.csv": "09accbddf904933160b47574adf755d02bbac51df605d74c5e68b6a66898a780",
+      "main/planning_regime_comparison.csv": "5b55121b14af6f002ef7ac5c46a925bec1d56630e9f330e6a7ff3f2a7f612e64",
+      "main/seed_sensitivity.csv": "7dea63f4cfb6586947355d0cce7b6e3800010b51e6cada423a5b935858d4dbc8",
+      "main/shadow_prices.csv": "339a48c59874222274be3522f0920b53fee6d61044d5b77f1e53dee398fc0ef3",
+      "main/site_selection.csv": "afe4d4d3504897fe74b268e438d421f735329f1496c5f962ed55f9722c879134",
+      "main/stress_tests.csv": "9aa8caf919fa60834a28ec84c9b65c63302033e14df00d3e585a78a849fea11c",
+      "main/supplement/price_cap_equivalence.csv": "e05ce2fabc6d85dd2ed1b430dceae9c9c30d6e2ea9bd1ac8b1607491419e6f22",
+      "main/supplement/price_sweep.csv": "d810d846b6eeaf5429c7ba8df17f38881f7ee80e9ad337165e82c454d42731f2",
+      "main/supplement/water_experiments.csv": "a9a2d121dcb6b54f457e7fc6c82c3f860909fbb4464e270fc81636458c0419a9",
+      "main/verification.csv": "28781868bffa9f8feade3e25b5001d8508efe546361d20d7c25796a43ac0c626",
+      "process_comparison/process_comparison.csv": "3e5376b0b51cc50768f292a15afd9bc69ac1788f8cd74a1f60a2cba1551d5752",
+      "experiment_controls/experiment_controls.csv": "91f3c111c31f345b465cc2d614044b54036626905287e6e5a01c9dedeadd0093"
+    }
+  },
+  "verification_script_sha256": "159388757ba7c114b52391b739ec7fa71fbd02174f5761142d5aa7714da66e54"
+}

@@ -3,5 +3,30 @@
   "selection": "Year == 2024 and Variable == CO2 intensity; eight named countries",
   "transformation": "gCO2/kWh divided by 1000; 1 kWh facility electricity per normalized service unit",
   "boundary": "Lifecycle electricity-generation proxy, not Scope 2",
-  "retrieved": "2026-09-21"
+  "retrieved": "2026-09-21",
+  "datasets": {
+    "carbon_2024.csv": {
+      "download_sha256": "259e1095ee8ffeaf0aff37ad557916ae1823a2da13312da50ba4cec6b4574c3b",
+      "selection": "Year == 2024 and Variable == CO2 intensity; eight named countries",
+      "transformation": "gCO2/kWh divided by 1000; 1 kWh facility electricity per normalized service unit",
+      "boundary": "Lifecycle electricity-generation proxy, not Scope 2",
+      "retrieved": "2026-09-21"
+    },
+    "carbon_2025.csv": {
+      "year": 2025,
+      "source_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "retrieved": "2026-12-11",
+      "download_sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "selection": "Year == requested year; Electricity source == 'Total generation'; eight named countries",
+      "value_column": "Emissions intensity (gCO2e/kWh)",
+      "unit": "gCO2e/kWh",
+      "extracted_sha256": "fbd8ff69e75245641cbc3925d62b24f2e1b2cd02cd33cc65b8abde2bc346e854",
+      "source_rows_sha256": "4e950ee6c5a953ff6bc99778068dbe8d5171373cd73843fa7338f1a08477c636",
+      "transformation": "Select and reformat without rounding; divide by 1000 in the model; 1 kWh facility electricity per service unit",
+      "boundary": "Lifecycle electricity-generation intensity, not site-level Scope 2",
+      "attribution": "Ember, Yearly Electricity Data, CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "current_manuscript_dataset": "carbon_2025.csv"
 }

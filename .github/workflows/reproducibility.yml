@@ -26,6 +26,9 @@ jobs:
       - name: Check release and saved scientific results (no optimization)
         run: |
           python scripts/check_release.py
+          python scripts/verify_revision.py artifacts/ember2025_2026_12_11/main --carbon-data data/public/carbon_2025.csv
+          python scripts/run_commitment_review.py --verify-only --output-dir artifacts/ember2025_2026_12_11/main/commitment_review
+          python scripts/run_handoff_diagnostics.py --verify-only --reference-dir artifacts/ember2025_2026_12_11/main --output-dir artifacts/ember2025_2026_12_11/main/handoff_diagnostics
           python scripts/verify_revision.py artifacts/revision_2026_09_21
           python scripts/run_commitment_review.py --verify-only --output-dir artifacts/commitment_review_2026_09_21
           python scripts/run_handoff_diagnostics.py --verify-only --output-dir artifacts/handoff_diagnostics_2026_09_21

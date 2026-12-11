@@ -98,6 +98,7 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=11)
     parser.add_argument("--output-dir", default="results/hierarchical")
     parser.add_argument("--data-dir", default="data")
+    parser.add_argument("--carbon-data", type=Path, help="Selected Ember annual observations; defaults to data-dir/public/carbon_2024.csv")
     parser.add_argument("--legacy-synthetic", action="store_true", help="Run the legacy synthetic instance.")
     parser.add_argument(
         "--require-public-data",
@@ -116,11 +117,11 @@ def main() -> None:
     move_stale_detail_outputs(output_dir, supplement_dir)
     solution_dir.mkdir(parents=True, exist_ok=True)
 
-    carbon_path = Path(args.data_dir) / "public" / "carbon_2024.csv"
+    carbon_path = args.carbon_data or Path(args.data_dir) / "public" / "carbon_2024.csv"
     public_data_found = carbon_path.is_file()
     if args.require_public_data and not public_data_found:
         raise SystemExit(
-            "Missing data/public/carbon_2024.csv. Supply the source-derived carbon rows "
+            f"Missing {carbon_path}. Supply the source-derived carbon rows "
             "before using --require-public-data."
         )
 
@@ -469,6 +470,7 @@ def main() -> None:
         "legacy_synthetic": args.legacy_synthetic,
         "calibration_status": calibration_status,
         "actual_public_data_found": public_data_found,
+        "carbon_data": str(carbon_path),
         "outputs": sorted(str(p.relative_to(output_dir)) for p in output_dir.glob("*.csv")),
         "supplement_outputs": sorted(str(p.relative_to(output_dir)) for p in supplement_dir.glob("*.csv")),
     }

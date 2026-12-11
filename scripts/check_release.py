@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
 """Verify release completeness, reference checksums and public input integrity."""
+import argparse
 import csv
 import hashlib
 import json
 import subprocess
 from pathlib import Path
 from verify_december_experiments import SPECS, compare
+from verify_carbon_update import verify as verify_carbon_update, TABLES
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / 'artifacts/revision_2026_09_21'
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--carbon-data', type=Path, default=ROOT / 'data/public/carbon_2025.csv',
+                        help='Public input to check (both historical and current bundles are always checked)')
+    args = parser.parse_args()
     required = [
+        'scripts/import_ember_carbon.py', 'scripts/run_carbon_update.py',
+        'scripts/verify_carbon_update.py', 'data/public/carbon_2025.csv',
+        'data/public/carbon_2025_source_rows.csv', 'data/public/carbon_2025_provenance.json',
+        'artifacts/ember2025_2026_12_11/SHA256SUMS.json',
         'LICENSE', 'CITATION.cff', 'THIRD_PARTY_NOTICES.md', 'README.md',
         'requirements-revision.txt', 'data/public/README.md',
         'data/public/carbon_2024.csv', 'data/public/provenance.json',
@@ -42,7 +52,7 @@ def main():
         actual = {
             str(p.relative_to(archive)): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in archive.rglob('*')
-            if p.is_file() and p.name != 'SHA256SUMS.json'
+            if p.is_file() and p != manifest
         }
         if actual != expected:
             changed = sorted(k for k in actual.keys() | expected.keys()
@@ -71,6 +81,36 @@ def main():
         rows = list(csv.DictReader(stream))
     if len(rows) != 8 or any(row['year'] != '2024' or row['unit'] != 'gCO2/kWh' for row in rows):
         raise SystemExit('Unexpected public input dimensions or units')
+    current = ROOT / 'artifacts/ember2025_2026_12_11'
+    current_source = ROOT / 'data/public/carbon_2025.csv'
+    current_audit = json.loads((current / 'main/audit_manifest.json').read_text())
+    if hashlib.sha256(current_source.read_bytes()).hexdigest() != current_audit['public_data_sha256']:
+        raise SystemExit('2025 carbon input differs from the archived OVH run')
+    with current_source.open(newline='') as stream:
+        current_rows = list(csv.DictReader(stream))
+    if len(current_rows) != 8 or any(r['year'] != '2025' or r['unit'] != 'gCO2e/kWh' for r in current_rows):
+        raise SystemExit('Unexpected 2025 public input dimensions or units')
+    provenance = json.loads((ROOT / 'data/public/carbon_2025_provenance.json').read_text())
+    for key, filename in [('extracted_sha256', 'carbon_2025.csv'), ('source_rows_sha256', 'carbon_2025_source_rows.csv')]:
+        if hashlib.sha256((ROOT / 'data/public' / filename).read_bytes()).hexdigest() != provenance[key]:
+            raise SystemExit(f'2025 provenance mismatch: {filename}')
+    requested_hash = hashlib.sha256(args.carbon_data.read_bytes()).hexdigest()
+    if requested_hash not in {audit['public_data_sha256'], current_audit['public_data_sha256']}:
+        raise SystemExit('--carbon-data does not match an archived calibration input')
+    verification = json.loads(json.dumps(verify_carbon_update(current / 'verification')))
+    recorded = json.loads((current / 'cross_platform_verification.json').read_text())
+    if not verification['passed'] or not recorded['passed'] or not recorded['complete']:
+        raise SystemExit('2025 cross-platform verification failed')
+    for field in ['csv_sha256', 'comparisons', 'inputs_verified', 'input_max_absolute_differences',
+                  'annual_factor_alternative_optima', 'environments']:
+        if verification[field] != recorded[field]:
+            raise SystemExit(f'2025 verification report differs: {field}')
+    for name in TABLES:
+        if (current / name).read_bytes() != (current / 'verification/ovh' / name).read_bytes():
+            raise SystemExit(f'Published CSV differs from the OVH run: {name}')
+    for name, digest in recorded['environments']['ovh']['source_sha256'].items():
+        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+            raise SystemExit(f'Experiment source differs from the 2025 run: {name}')
     if (ROOT / '.git').exists():
         tracked = subprocess.check_output(
             ['git', 'ls-files', '-z'], cwd=ROOT, text=True).split('\0')
@@ -81,7 +121,7 @@ def main():
                   or Path(p).name.startswith('.env')]
         if leaked:
             raise SystemExit(f'Private/local files are tracked: {leaked}')
-    print(f'PASS: {total} reference files, eight source observations, '
+    print(f'PASS: {total} reference files, 16 source observations, '
           'cross-platform CSV comparisons, required release files and tracked-file exclusions')
 
 

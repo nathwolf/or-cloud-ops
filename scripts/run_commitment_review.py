@@ -100,12 +100,16 @@ def main():
     p.add_argument('--reference-dir', default='artifacts/revision_2026_09_21')
     p.add_argument('--output-dir', default='results/commitment_review')
     p.add_argument('--verify-only', action='store_true')
+    p.add_argument('--carbon-data',type=Path)
     a = p.parse_args()
     root = Path(a.output_dir)
     if a.verify_only:
         verify_archive(root)
         return
     ref = Path(a.reference_dir)
+    reference_instance=instance_from_dict(json.loads((ref/'instance.json').read_text()))
+    year=next(iter(reference_instance.metadata['carbon_source_rows'].values()))['year']
+    carbon_data=a.carbon_data or Path(f'data/public/carbon_{year}.csv')
     rows = []
     for seed in range(11,21):
         if seed == 11:
@@ -113,7 +117,8 @@ def main():
             base = solution_from_dict(json.loads((ref/'solutions/baseline.json').read_text()), inst)
         else:
             inst = make_public_calibrated_hierarchical_instance(
-                seed=seed, carbon_data_path='data/public/carbon_2024.csv')
+                seed=seed, carbon_data_path=str(carbon_data))
+            assert inst.metadata['carbon_source_rows']==reference_instance.metadata['carbon_source_rows'], 'mixed carbon inputs'
             base = solve_hierarchical_baseline(inst, mip_gap=0.0)
         out = root/f'seed_{seed}'
         out.mkdir(parents=True,exist_ok=True)
@@ -140,6 +145,7 @@ def main():
                   threads=1,mip_gap=0,scope='Pre-approval reoptimization; excludes sunk and conversion costs',
                   source_sha256={f:hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in source_files},
                   input_sha256=hashlib.sha256((ref/'instance.json').read_bytes()).hexdigest())
+    manifest.update(carbon_data=str(carbon_data),carbon_year=year,public_data_sha256=hashlib.sha256(carbon_data.read_bytes()).hexdigest())
     (root/'manifest.json').write_text(json.dumps(manifest,indent=2))
     checks={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest()
             for p in root.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.json'}

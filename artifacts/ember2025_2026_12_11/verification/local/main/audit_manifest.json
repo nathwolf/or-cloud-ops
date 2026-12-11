@@ -1,0 +1,16 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-26.6.1-arm64-arm-64bit",
+  "host": "Robotina.local",
+  "gurobi": "12.0.3",
+  "threads": 1,
+  "mip_gap_requested": 0.0,
+  "carbon_data": "/Volumes/Intenso/projects/phd/phd_code/or-cloud-ops/data/public/carbon_2025.csv",
+  "carbon_year": "2025",
+  "public_data_sha256": "fbd8ff69e75245641cbc3925d62b24f2e1b2cd02cd33cc65b8abde2bc346e854",
+  "source_sha256": {
+    "src/models/hierarchical.py": "b39557c39eac99059e1913773d104099a357dd6f7d269e3f4570daeaa5f0fd75",
+    "src/contract_audit.py": "882876e32b44ad315404ec87d252ceb8b6c1b78e22fc06642e49c14ef84614cf",
+    "/Volumes/Intenso/projects/phd/phd_code/or-cloud-ops/scripts/run_revision_audit.py": "dc5c4bbde3b7e901fa052734c20ff289e1d26993448ef0501af95b2eaff756cc"
+  }
+}
